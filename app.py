@@ -547,7 +547,7 @@ def start_session(lang_code):
 # --- 6. Language Selection Screen ---
 if st.session_state.lang is None:
     with st.container(border=True):
-        st.markdown("### 🌐 कृपया अपनी भाषा चुनें / Please Select Your Language")
+        st.markdown("### कृपया अपनी भाषा चुनें / Please Select Your Language")
         st.write("आगे बढ़ने के लिए नीचे दी गई किसी एक भाषा पर क्लिक करें / Click a language below to continue:")
         c1, c2 = st.columns(2)
         if c1.button(" हिंदी (Hindi)", use_container_width=True, type="primary"):
