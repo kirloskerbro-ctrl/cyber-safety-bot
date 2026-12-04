@@ -550,10 +550,10 @@ if st.session_state.lang is None:
         st.markdown("### 🌐 कृपया अपनी भाषा चुनें / Please Select Your Language")
         st.write("आगे बढ़ने के लिए नीचे दी गई किसी एक भाषा पर क्लिक करें / Click a language below to continue:")
         c1, c2 = st.columns(2)
-        if c1.button("🇮🇳 हिंदी (Hindi)", use_container_width=True, type="primary"):
+        if c1.button(" हिंदी (Hindi)", use_container_width=True, type="primary"):
             start_session("hi")
             st.rerun()
-        if c2.button("🇬🇧 English", use_container_width=True, type="primary"):
+        if c2.button(" English", use_container_width=True, type="primary"):
             start_session("en")
             st.rerun()
     st.stop()
