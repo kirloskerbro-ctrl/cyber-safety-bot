@@ -401,7 +401,7 @@ CONTENT = {
         }
     },
     "en": {
-        "top_welcome": 'Namaste! 🙏 I am Cyber Saathi "Atreya" of Cyber Crime Cell, Commissionerate Varanasi. Please select your problem from the options below or type your question below.',
+        "top_welcome": ‘Hello! 🙏<br>I’m ‘Aatrey’, your Cyber Saathi. I can help with questions about online scams and WhatsApp or social media safety.<br><br>Choose an option below or type your question. I’ll guide you through reporting a complaint and taking safe next steps.’,
         "warning": "⚠️ This is an AI awareness assistant, not an official complaint portal. Never share OTPs, passwords, or bank details here. For financial fraud, immediately call **1930** or report at **cybercrime.gov.in**.",
         "lang_btn": "🌐 भाषा बदलें (हिंदी)",
         "reset_btn": "🔄 Reset Main Menu",
