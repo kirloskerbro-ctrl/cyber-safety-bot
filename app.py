@@ -405,7 +405,7 @@ CONTENT = {
         "warning": "⚠️ This is an AI awareness assistant, not an official complaint portal. Never share OTPs, passwords, or bank details here. For financial fraud, immediately call **1930** or report at **cybercrime.gov.in**.",
         "lang_btn": "🌐 भाषा बदलें (हिंदी)",
         "reset_btn": "🔄 Reset Main Menu",
-        "sec_complaint": "📝 1. Complaint Section",
+        "sec_complaint": "📝 1. File A complaint",
         "sec_services": "⚡ 2. Quick Services",
         "sec_awareness": "📚 3. Awareness Section",
         "btn_status": "📋 Check Complaint Status",
