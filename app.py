@@ -208,6 +208,38 @@ def apply_custom_styling():
             box-shadow: 0 1px 4px rgba(0,0,0,0.15);
         }}
 
+        /* ===== CALL-BACK BOX — Bright Sky Blue (unique colour, stands out) ===== */
+        .st-key-callback_box div[data-testid="stExpander"] {{
+            border: 2px solid #0369A1 !important;
+            border-radius: 12px !important;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35) !important;
+        }}
+        .st-key-callback_box div[data-testid="stExpander"] summary {{
+            background: linear-gradient(135deg, #0284C7, #06B6D4) !important;
+            padding: 14px 16px !important;
+            border-left: 6px solid #FACC15;
+        }}
+        .st-key-callback_box div[data-testid="stExpander"] summary,
+        .st-key-callback_box div[data-testid="stExpander"] summary * {{
+            color: #FFFFFF !important;
+            fill: #FFFFFF !important;
+            font-weight: 700 !important;
+            font-size: 16px !important;
+        }}
+        .st-key-callback_box div[data-testid="stExpander"] summary:hover {{
+            background: linear-gradient(135deg, #0369A1, #0891B2) !important;
+        }}
+        /* "Send" button inside the call-back form — same sky blue */
+        .st-key-callback_box div[data-testid="stFormSubmitButton"] > button {{
+            background: linear-gradient(135deg, #0284C7, #06B6D4) !important;
+            border: 2px solid #0369A1 !important;
+        }}
+        .st-key-callback_box div[data-testid="stFormSubmitButton"] > button:hover {{
+            background: linear-gradient(135deg, #0369A1, #0891B2) !important;
+            border-color: #FACC15 !important;
+        }}
+
         /* ===== LANGUAGE SELECTION CARD ===== */
         .st-key-lang_card {{
             background: linear-gradient(135deg, rgba(30, 58, 138, 0.90), rgba(124, 58, 237, 0.88)) !important;
@@ -944,26 +976,28 @@ st.divider()
 st.warning(ui["warning"])
 
 # --- Call-Back Form: on the main page for every visitor, right below the warning ---
-with st.expander(ui["callback_title"], expanded=False):
-    with st.form("callback_form", clear_on_submit=True):
-        c_name = st.text_input(ui["callback_name"])
-        c_phone = st.text_input(ui["callback_phone"], max_chars=10)
-        c_problem = st.text_area(ui["callback_problem"])
-        submitted = st.form_submit_button(ui["callback_submit"], width="stretch")
+# (keyed container gives it its own sky-blue colour)
+with st.container(key="callback_box"):
+    with st.expander(ui["callback_title"], expanded=False):
+        with st.form("callback_form", clear_on_submit=True):
+            c_name = st.text_input(ui["callback_name"])
+            c_phone = st.text_input(ui["callback_phone"], max_chars=10)
+            c_problem = st.text_area(ui["callback_problem"])
+            submitted = st.form_submit_button(ui["callback_submit"], width="stretch")
 
-        if submitted:
-            phone = c_phone.strip()
-            if not c_name.strip() or not re.fullmatch(r"[6-9]\d{9}", phone) or not c_problem.strip():
-                st.error(ui["callback_err_fields"])
-            elif st.session_state.callbacks_sent >= MAX_CALLBACKS_PER_SESSION:
-                st.warning(ui["callback_limit"])
-            else:
-                ok = send_callback_email(c_name.strip(), phone, c_problem.strip()[:2000])
-                if ok:
-                    st.session_state.callbacks_sent += 1
-                    st.success(ui["callback_success"])
+            if submitted:
+                phone = c_phone.strip()
+                if not c_name.strip() or not re.fullmatch(r"[6-9]\d{9}", phone) or not c_problem.strip():
+                    st.error(ui["callback_err_fields"])
+                elif st.session_state.callbacks_sent >= MAX_CALLBACKS_PER_SESSION:
+                    st.warning(ui["callback_limit"])
                 else:
-                    st.error(ui["callback_err_send"])
+                    ok = send_callback_email(c_name.strip(), phone, c_problem.strip()[:2000])
+                    if ok:
+                        st.session_state.callbacks_sent += 1
+                        st.success(ui["callback_success"])
+                    else:
+                        st.error(ui["callback_err_send"])
 
 # --- 11. Chat Input ---
 if prompt := st.chat_input(ui["chat_placeholder"]):
