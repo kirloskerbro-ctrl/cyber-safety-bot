@@ -1,0 +1,12 @@
+[client]
+# Public visitors never see technical error details (code / file paths)
+showErrorDetails = "none"
+# Show only viewer options in the top-right menu (no developer options)
+toolbarMode = "viewer"
+
+[browser]
+# Do not send usage statistics from visitors' browsers
+gatherUsageStats = false
+
+[theme]
+base = "light"
