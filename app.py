@@ -255,34 +255,39 @@ def apply_custom_styling():
         }}
 
         /* ===== ALL IMPORTANT PORTALS SECTION (Kokila font, bigger text, light colours) ===== */
-        .portals-head, .portals-note, .st-key-portals_section, .st-key-portals_section *,
-        div[role="dialog"], div[role="dialog"] * {{
+        /* Kokila for all text — but NOT for Streamlit's icons (they need their own icon font) */
+        .portals-head, .portals-head *, .portals-note,
+        .st-key-portals_section *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded),
+        div[role="dialog"] *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {{
             font-family: 'Kokila', 'Noto Sans Devanagari', 'Source Sans Pro', sans-serif !important;
+        }}
+        .st-key-portals_section [data-testid="stIconMaterial"],
+        div[role="dialog"] [data-testid="stIconMaterial"] {{
+            font-family: 'Material Symbols Rounded' !important; font-size: 22px !important;
         }}
         .portals-head {{
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             background: linear-gradient(135deg, #FEF9C3, #FFFFFF); border: 2px solid #FDE68A; border-radius: 14px;
             padding: 16px 20px; margin-bottom: 10px; flex-wrap: wrap;
         }}
-        .portals-title {{ font-size: 28px; font-weight: 800; color: #0B1F33; }}
-        .portals-sub {{ font-size: 17px; color: #475569; }}
+        .portals-title {{ font-size: 34px; font-weight: 800; color: #0B1F33; }}
+        .portals-sub {{ font-size: 20px; color: #475569; }}
         .portals-count {{
             border: 2px solid #A7F3D0; border-radius: 12px; padding: 8px 14px;
-            font-size: 16px; color: #334155; background: #ECFDF5; white-space: nowrap;
+            font-size: 19px; color: #334155; background: #ECFDF5; white-space: nowrap;
         }}
-        .portals-count b {{ color: #0F766E; font-size: 19px; }}
+        .portals-count b {{ color: #0F766E; font-size: 23px; }}
         .portals-note {{
             background: #FEF2F2; color: #B91C1C; border-left: 5px solid #F87171;
-            border-radius: 8px; padding: 10px 14px; font-size: 17px; margin-bottom: 14px;
+            border-radius: 8px; padding: 10px 14px; font-size: 20px; margin-bottom: 14px;
         }}
         /* Group bars — each group its own light colour */
         .st-key-portals_section div[data-testid="stExpander"] {{
             border-radius: 12px !important; overflow: hidden; margin-bottom: 10px;
         }}
         .st-key-portals_section div[data-testid="stExpander"] summary {{ padding: 14px 16px !important; }}
-        .st-key-portals_section div[data-testid="stExpander"] summary,
-        .st-key-portals_section div[data-testid="stExpander"] summary * {{
-            font-weight: 800 !important; font-size: 20px !important;
+        .st-key-portals_section div[data-testid="stExpander"] summary p {{
+            font-weight: 800 !important; font-size: 24px !important;
         }}
         .st-key-portals_section div[data-testid="stExpander"] summary:hover {{ filter: brightness(0.96); }}
         .st-key-pgroup_0 div[data-testid="stExpander"] {{ border: 2px solid #93C5FD !important; background: #EFF6FF !important; }}
@@ -314,16 +319,16 @@ def apply_custom_styling():
         }}
         [class*="st-key-pcard_"] img {{ border-radius: 8px; background: #FFFFFF; }}
         .pcard-emoji {{ font-size: 36px; text-align: center; }}
-        .pcard-title {{ font-weight: 800; font-size: 18px; color: #0B1F33; line-height: 1.25; }}
-        .pcard-source {{ font-size: 14px; color: #64748B; font-weight: 700; }}
-        .pcard-desc {{ font-size: 16px; color: #334155; margin: 4px 0 8px 0; min-height: 44px; line-height: 1.35; }}
+        .pcard-title {{ font-weight: 800; font-size: 22px; color: #0B1F33; line-height: 1.25; }}
+        .pcard-source {{ font-size: 17px; color: #64748B; font-weight: 700; }}
+        .pcard-desc {{ font-size: 20px; color: #334155; margin: 4px 0 8px 0; min-height: 44px; line-height: 1.35; }}
         /* "Open Portal" — light sky blue */
         [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] {{
             background: #E0F2FE !important; color: #075985 !important;
             border: 2px solid #7DD3FC !important; box-shadow: none !important;
-            font-size: 16px !important; padding: 8px 10px !important;
+            font-size: 20px !important; padding: 8px 10px !important;
         }}
-        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] * {{ color: #075985 !important; font-size: 16px !important; font-weight: 800 !important; }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] *:not([data-testid="stIconMaterial"]) {{ color: #075985 !important; font-size: 20px !important; font-weight: 800 !important; }}
         [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover {{
             background: #BAE6FD !important; border-color: #38BDF8 !important;
         }}
@@ -331,9 +336,9 @@ def apply_custom_styling():
         [class*="st-key-pcard_"] div.stButton > button[kind="primary"] {{
             background: #FFE4E6 !important; color: #9F1239 !important;
             border: 2px solid #FDA4AF !important; box-shadow: none !important;
-            font-size: 16px !important; padding: 8px 10px !important;
+            font-size: 20px !important; padding: 8px 10px !important;
         }}
-        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] * {{ color: #9F1239 !important; font-size: 16px !important; font-weight: 800 !important; }}
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] *:not([data-testid="stIconMaterial"]) {{ color: #9F1239 !important; font-size: 20px !important; font-weight: 800 !important; }}
         [class*="st-key-pcard_"] div.stButton > button[kind="primary"]:hover {{
             background: #FECDD3 !important; border-color: #FB7185 !important;
         }}
@@ -344,25 +349,25 @@ def apply_custom_styling():
             display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
             margin-bottom: 12px; border: 2px solid #5EEAD4;
         }}
-        .sg-title {{ font-weight: 800; font-size: 21px; }}
+        .sg-title {{ font-weight: 800; font-size: 26px; }}
         .sg-badge {{
             border: 1.5px dashed #D97706; color: #B45309; background: #FEF3C7; border-radius: 20px;
-            padding: 3px 12px; font-size: 14px; font-weight: 700;
+            padding: 3px 12px; font-size: 17px; font-weight: 700;
         }}
         .sg-note {{
             background: #F1EBDD; border-left: 5px solid #1F2937; border-radius: 6px;
-            padding: 10px 14px; font-weight: 600; font-size: 17px; color: #1F2937; margin: 8px 0 12px 0;
+            padding: 10px 14px; font-weight: 600; font-size: 20px; color: #1F2937; margin: 8px 0 12px 0;
         }}
         .sg-bar {{
             background: linear-gradient(90deg, #DDD6FE, #EDE9FE 60%, rgba(255,255,255,0));
             color: #4C1D95; font-weight: 800; padding: 8px 14px; border-radius: 6px;
-            margin: 12px 0 8px 0; font-size: 18px;
+            margin: 12px 0 8px 0; font-size: 22px;
         }}
         ol.sg-steps {{ counter-reset: sg; list-style: none; padding-left: 0; margin: 0; }}
         ol.sg-steps li {{
             min-height: 38px; line-height: 1.5; margin-bottom: 4px;
             counter-increment: sg; position: relative; padding: 4px 0 4px 44px;
-            font-size: 17.5px; font-weight: 500; color: #111827;
+            font-size: 21px; font-weight: 500; color: #111827;
         }}
         ol.sg-steps li::before {{
             content: counter(sg); position: absolute; left: 0; top: 4px;
@@ -373,7 +378,7 @@ def apply_custom_styling():
         ul.sg-warn {{ list-style: none; padding-left: 0; margin: 0; }}
         ul.sg-warn li {{
             min-height: 38px; line-height: 1.5; margin-bottom: 4px;
-            position: relative; padding: 4px 0 4px 44px; color: #DC2626; font-size: 17.5px; font-weight: 500;
+            position: relative; padding: 4px 0 4px 44px; color: #DC2626; font-size: 21px; font-weight: 500;
         }}
         ul.sg-warn li::before {{
             content: "⚠"; position: absolute; left: 0; top: 4px;
