@@ -176,6 +176,81 @@ def apply_custom_styling():
             border-radius: 10px !important;
             padding: 10px !important;
         }}
+
+        /* ===== HEADER: colourful title, badge and tricolour strip ===== */
+        .main-title {{
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 6px 0 8px 0;
+            background: linear-gradient(90deg, #1E3A8A, #7C3AED 55%, #DB2777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }}
+        .title-badge {{
+            display: inline-block;
+            background: linear-gradient(90deg, #F97316, #F59E0B);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            line-height: 1.4;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(249, 115, 22, 0.30);
+        }}
+        .tricolour-strip {{
+            height: 6px;
+            border-radius: 6px;
+            margin: 14px 0 18px 0;
+            background: linear-gradient(90deg, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%);
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }}
+
+        /* ===== LANGUAGE SELECTION CARD ===== */
+        .st-key-lang_card {{
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.90), rgba(124, 58, 237, 0.88)) !important;
+            border-radius: 16px !important;
+            border-top: 6px solid #FACC15 !important;
+            padding: 22px 22px 26px 22px !important;
+            box-shadow: 0 10px 24px rgba(30, 58, 138, 0.30) !important;
+        }}
+        .lang-heading {{
+            color: #FFFFFF;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 6px;
+        }}
+        .lang-sub {{
+            color: #E0E7FF;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 14px;
+        }}
+        /* Hindi button: Saffron */
+        .st-key-lang_hi div.stButton > button[kind="primary"] {{
+            background: linear-gradient(135deg, #FF9933, #EA580C) !important;
+            border: 2px solid #FDE68A !important;
+            font-size: 18px !important;
+            padding: 16px 14px !important;
+            border-radius: 12px !important;
+        }}
+        /* English button: Green */
+        .st-key-lang_en div.stButton > button[kind="primary"] {{
+            background: linear-gradient(135deg, #16A34A, #138808) !important;
+            border: 2px solid #BBF7D0 !important;
+            font-size: 18px !important;
+            padding: 16px 14px !important;
+            border-radius: 12px !important;
+        }}
+        .st-key-lang_hi div.stButton > button[kind="primary"]:hover,
+        .st-key-lang_en div.stButton > button[kind="primary"]:hover {{
+            transform: translateY(-2px) scale(1.02);
+            border-color: #FFFFFF !important;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.30) !important;
+        }}
         </style>
         """,
         unsafe_allow_html=True
@@ -229,10 +304,14 @@ with col_logo:
         st.markdown("# 🛡️")
 
 with col_title:
-    st.markdown("## Cyber Crime Cell, Commissionerate Varanasi")
-    st.caption("Cyber Saathi 'आत्रेय' | Quick cybercrime help, complaint guidance, and online safety awareness")
+    st.markdown(
+        '<div class="main-title">Cyber Crime Cell, Commissionerate Varanasi</div>'
+        '<span class="title-badge">🛡️ Cyber Saathi \'आत्रेय\' | Quick cybercrime help, complaint guidance, and online safety awareness</span>',
+        unsafe_allow_html=True
+    )
 
-st.divider()
+# Tricolour strip in place of the plain grey line
+st.markdown('<div class="tricolour-strip"></div>', unsafe_allow_html=True)
 
 # Official Links
 CHECK_STATUS_LINK = "https://www.cybercrime.gov.in/check-status"
@@ -653,16 +732,21 @@ def start_session(lang_code):
 
 # --- 8. Language Selection Screen ---
 if st.session_state.lang is None:
-    with st.container(border=True):
-        st.markdown("### कृपया अपनी भाषा चुनें / Please Select Your Language")
-        st.write("आगे बढ़ने के लिए नीचे दी गई किसी एक भाषा पर क्लिक करें / Click a language below to continue:")
+    with st.container(key="lang_card"):
+        st.markdown(
+            '<div class="lang-heading">🌐 कृपया अपनी भाषा चुनें / Please Select Your Language</div>'
+            '<div class="lang-sub">आगे बढ़ने के लिए नीचे दी गई किसी एक भाषा पर क्लिक करें / Click a language below to continue</div>',
+            unsafe_allow_html=True
+        )
         c1, c2 = st.columns(2)
-        if c1.button(" हिंदी (Hindi)", width="stretch", type="primary"):
-            start_session("hi")
-            st.rerun()
-        if c2.button(" English", width="stretch", type="primary"):
-            start_session("en")
-            st.rerun()
+        with c1.container(key="lang_hi"):
+            if st.button("🇮🇳 हिंदी (Hindi)", width="stretch", type="primary"):
+                start_session("hi")
+                st.rerun()
+        with c2.container(key="lang_en"):
+            if st.button("🔤 English", width="stretch", type="primary"):
+                start_session("en")
+                st.rerun()
     st.stop()
 
 # --- 9. Main Page ---
