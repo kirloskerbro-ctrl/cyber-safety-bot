@@ -67,19 +67,20 @@ def apply_custom_styling():
         {watermark_css}
 
         /* Welcome Banner Box at Top */
+        /* 1. Greeting Section (Royal Blue Gradient) */
         .welcome-banner {{
-            background-color: rgba(15, 44, 89, 0.95);
+            background: linear-gradient(135deg, #1E3A8A, #2563EB);
             color: #FFFFFF;
             padding: 16px 20px;
             border-radius: 10px;
-            border-left: 6px solid #D4AF37;
+            border-left: 6px solid #F59E0B;
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
         }}
 
-        /* Dark Navy Bold Buttons (Standard & Secondary Link Buttons) */
+        /* Default Buttons (Inside Complaint Sub-Menus: Deep Navy) */
         div.stButton > button,
         a[data-testid="stBaseLinkButton-secondary"] {{
             background-color: #0F2C59 !important;
@@ -99,6 +100,30 @@ def apply_custom_styling():
             border-color: #D4AF37 !important;
             color: #FFFFFF !important;
             transform: translateY(-1px);
+        }}
+
+        /* 2. Reset & Language Buttons (Saffron / Amber) */
+        .st-key-top_controls div.stButton > button {{
+            background-color: #D97706 !important;
+            border: 2px solid #B45309 !important;
+            color: #FFFFFF !important;
+        }}
+        .st-key-top_controls div.stButton > button:hover {{
+            background-color: #B45309 !important;
+            border-color: #FEF08A !important;
+        }}
+
+        /* 3. All 6 Main Section & NCRP Buttons (Rich Teal Green) */
+        .st-key-main_six_buttons div.stButton > button[kind="secondary"],
+        .st-key-main_six_buttons a[data-testid="stBaseLinkButton-secondary"] {{
+            background-color: #0F766E !important;
+            border: 2px solid #115E59 !important;
+            color: #FFFFFF !important;
+        }}
+        .st-key-main_six_buttons div.stButton > button[kind="secondary"]:hover,
+        .st-key-main_six_buttons a[data-testid="stBaseLinkButton-secondary"]:hover {{
+            background-color: #115E59 !important;
+            border-color: #FDE047 !important;
         }}
 
         /* Active / Primary Buttons (Police Crimson Red) */
@@ -121,6 +146,7 @@ def apply_custom_styling():
             background-color: #D32F2F !important;
             border-color: #FFD700 !important;
             color: #FFFFFF !important;
+            
         }}
 
         /* Semi-transparent crisp cards */
