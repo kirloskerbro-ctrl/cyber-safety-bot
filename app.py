@@ -17,6 +17,9 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Max call-back requests one visitor can send in one session (stops spam to the officer's inbox)
 MAX_CALLBACKS_PER_SESSION = 3
 
+# "Varanasi Commissionerate Cyber Contacts" box in Quick Services (False = hidden, True = shown)
+SHOW_VARANASI_CONTACTS = False
+
 # Page Setup
 st.set_page_config(
     page_title="Cyber Crime Cell - Commissionerate Varanasi",
@@ -827,8 +830,10 @@ elif st.session_state.active_section == "services":
         s1.link_button(ui["sanchar_btn"], SANCHAR_SAATHI_LINK, width="stretch", type="secondary")
         s2.link_button(ui["ncrp_btn"], NCRP_LINK, width="stretch", type="secondary")
 
-    with st.container(border=True):
-        st.markdown(ui["varanasi_contacts"])
+    # Varanasi contacts box — hidden for now. Set SHOW_VARANASI_CONTACTS = True at the top to show it again.
+    if SHOW_VARANASI_CONTACTS:
+        with st.container(border=True):
+            st.markdown(ui["varanasi_contacts"])
 
 # ==================== SECTION 3: AWARENESS SECTION ====================
 elif st.session_state.active_section == "awareness":
