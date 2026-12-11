@@ -20,6 +20,9 @@ MAX_CALLBACKS_PER_SESSION = 3
 # "Varanasi Commissionerate Cyber Contacts" box in Quick Services (False = hidden, True = shown)
 SHOW_VARANASI_CONTACTS = False
 
+# Sanchar Saathi + National Cyber Crime Portal buttons in Quick Services (False = hidden, True = shown)
+SHOW_PORTAL_BUTTONS = False
+
 # Page Setup
 st.set_page_config(
     page_title="Cyber Crime Cell - Commissionerate Varanasi",
@@ -825,10 +828,13 @@ elif st.session_state.active_section == "services":
         st.link_button(ui["mrm_btn"], MRM_LINK, width="stretch", type="primary")
         st.caption(ui["mrm_caption"])
 
-        st.divider()
-        s1, s2 = st.columns(2)
-        s1.link_button(ui["sanchar_btn"], SANCHAR_SAATHI_LINK, width="stretch", type="secondary")
-        s2.link_button(ui["ncrp_btn"], NCRP_LINK, width="stretch", type="secondary")
+        # Sanchar Saathi + National Cyber Crime Portal buttons — hidden for now.
+        # Set SHOW_PORTAL_BUTTONS = True at the top to show them again.
+        if SHOW_PORTAL_BUTTONS:
+            st.divider()
+            s1, s2 = st.columns(2)
+            s1.link_button(ui["sanchar_btn"], SANCHAR_SAATHI_LINK, width="stretch", type="secondary")
+            s2.link_button(ui["ncrp_btn"], NCRP_LINK, width="stretch", type="secondary")
 
     # Varanasi contacts box — hidden for now. Set SHOW_VARANASI_CONTACTS = True at the top to show it again.
     if SHOW_VARANASI_CONTACTS:
