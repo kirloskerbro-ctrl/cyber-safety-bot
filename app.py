@@ -240,6 +240,77 @@ def apply_custom_styling():
             border-color: #FACC15 !important;
         }}
 
+        /* ===== 7th MAIN BUTTON (All Important Portals) — Deep Indigo/Gold, full width ===== */
+        .st-key-portals_btn div.stButton > button[kind="secondary"],
+        .st-key-main_six_buttons .st-key-portals_btn button[kind="secondary"][data-testid] {{
+            background: linear-gradient(135deg, #312E81, #4338CA 50%, #0E7490) !important;
+            border: 2px solid #FACC15 !important;
+            color: #FFFFFF !important;
+            font-size: 16px !important;
+        }}
+        .st-key-portals_btn div.stButton > button[kind="secondary"]:hover,
+        .st-key-main_six_buttons .st-key-portals_btn button[kind="secondary"][data-testid]:hover {{
+            background: linear-gradient(135deg, #1E1B4B, #3730A3 50%, #155E75) !important;
+        }}
+
+        /* ===== ALL IMPORTANT PORTALS SECTION ===== */
+        .portals-head {{
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.92); border: 1px solid #E5E7EB; border-radius: 12px;
+            padding: 14px 18px; margin-bottom: 10px; flex-wrap: wrap;
+        }}
+        .portals-title {{ font-size: 24px; font-weight: 800; color: #0B1F33; }}
+        .portals-sub {{ font-size: 13px; color: #475569; }}
+        .portals-count {{
+            border: 1px solid #CBD5E1; border-radius: 10px; padding: 8px 12px;
+            font-size: 13px; color: #334155; background: #FFFFFF; white-space: nowrap;
+        }}
+        .portals-count b {{ color: #0F766E; font-size: 16px; }}
+        .portals-note {{
+            background: #FBEFEA; color: #9F1D1D; border-left: 4px solid #B91C1C;
+            border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px;
+        }}
+        /* Group headers (dark navy bars) */
+        .st-key-portals_section div[data-testid="stExpander"] {{
+            border: 1px solid #0B1F33 !important; border-radius: 10px !important;
+            overflow: hidden; margin-bottom: 10px;
+        }}
+        .st-key-portals_section div[data-testid="stExpander"] summary {{
+            background: #0B1F33 !important; padding: 14px 16px !important;
+        }}
+        .st-key-portals_section div[data-testid="stExpander"] summary,
+        .st-key-portals_section div[data-testid="stExpander"] summary * {{
+            color: #FFFFFF !important; fill: #FFFFFF !important;
+            font-weight: 700 !important; font-size: 16px !important;
+        }}
+        .st-key-portals_section div[data-testid="stExpander"] summary:hover {{ background: #13314F !important; }}
+        /* Portal cards (light mint, teal top border) */
+        [class*="st-key-pcard_"] {{
+            background: linear-gradient(135deg, #F0FDFA, #E6FFFB) !important;
+            border: 1px solid #99F6E4 !important; border-top: 4px solid #0F766E !important;
+            border-radius: 12px !important; padding: 12px !important; margin-bottom: 6px;
+        }}
+        [class*="st-key-pcard_"] img {{ border-radius: 8px; background: #FFFFFF; }}
+        .pcard-emoji {{ font-size: 34px; text-align: center; }}
+        .pcard-title {{ font-weight: 800; font-size: 15px; color: #0B1F33; line-height: 1.3; }}
+        .pcard-source {{ font-size: 12px; color: #475569; font-weight: 600; }}
+        .pcard-desc {{ font-size: 13px; color: #334155; margin: 2px 0 6px 0; min-height: 36px; }}
+        /* "Open Portal" — white with teal outline */
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] {{
+            background: #FFFFFF !important; color: #0F766E !important;
+            border: 2px solid #0F766E !important; box-shadow: none !important;
+            font-size: 14px !important; padding: 8px 10px !important;
+        }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] * {{ color: #0F766E !important; }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover {{
+            background: #0F766E !important; border-color: #0F766E !important;
+        }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover * {{ color: #FFFFFF !important; }}
+        /* "Step Guide" — red */
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] {{
+            font-size: 14px !important; padding: 8px 10px !important;
+        }}
+
         /* ===== LANGUAGE SELECTION CARD ===== */
         .st-key-lang_card {{
             background: linear-gradient(135deg, rgba(30, 58, 138, 0.90), rgba(124, 58, 237, 0.88)) !important;
@@ -359,6 +430,154 @@ SOCIAL_MEDIA_LINKS = {
     "Other": None
 }
 
+# --- All Important Government & Social Media Portals (same order as the Google Doc) ---
+# Each portal: (title, source, English description, Hindi description, link, logo file, step-guide image or None)
+# Images live in the "portal_images" folder of the repo.
+PORTAL_GROUPS = [
+    {
+        "title": "UPI Related Complaints Portal",
+        "title_hi": "UPI संबंधित शिकायत पोर्टल",
+        "portals": [
+            ("UPI Dispute Redressal Mechanism (Wrong UPI Transaction)", "NPCI • UPI",
+             "Use the official UPI dispute mechanism for reporting an incorrect or disputed UPI transaction.",
+             "गलत या विवादित UPI लेनदेन की शिकायत के लिए आधिकारिक UPI विवाद निवारण व्यवस्था।",
+             "https://www.npci.org.in/upi-complaint", "logo_upi.png", "guide_upi_dispute.jpg"),
+            ("UPI Autopay Mandate Management", "NPCI • UPI",
+             "Access information and support for UPI AutoPay mandates and recurring payment instructions.",
+             "UPI AutoPay मैंडेट और बार-बार कटने वाले भुगतान (Recurring Payment) की जानकारी व सहायता।",
+             "https://www.upihelp.npci.org.in/", "logo_upi.png", "guide_upi_autopay.jpg"),
+        ],
+    },
+    {
+        "title": "Telecom & Sanchar Saathi Portal",
+        "title_hi": "टेलीकॉम एवं संचार साथी पोर्टल",
+        "portals": [
+            ("Block Your Lost / Stolen Mobile Handset", "Sanchar Saathi • CEIR",
+             "Block a lost or stolen mobile handset through the official CEIR service.",
+             "गुम या चोरी हुए मोबाइल को आधिकारिक CEIR सेवा से ब्लॉक करें।",
+             "https://sancharsaathi.gov.in/Home/ceir-services.jsp", "logo_sanchar_saathi.png", "guide_block_lost_mobile.jpg"),
+            ("CHAKSHU — Report Suspected Fraud Communication", "Sanchar Saathi",
+             "Report suspected fraudulent communications received through calls, SMS or other channels.",
+             "कॉल, SMS या अन्य माध्यम से आए संदिग्ध धोखाधड़ी संदेशों की रिपोर्ट करें।",
+             "https://sancharsaathi.gov.in/sfc/", "logo_sanchar_saathi.png", "guide_chakshu.png"),
+            ("Know Mobile Connections in Your Name", "TAFCOP",
+             "Check mobile connections issued in your name and identify connections that you do not recognise.",
+             "अपने नाम पर जारी मोबाइल कनेक्शन जांचें और अनजान कनेक्शन की पहचान करें।",
+             "https://tafcop.sancharsaathi.gov.in/telecomUser/", "logo_sanchar_saathi.png", "guide_tafcop.png"),
+            ("Know Genuineness of Your Mobile Handset", "CEIR / Sanchar Saathi",
+             "Verify the authenticity and status of your mobile handset using the official service.",
+             "आधिकारिक सेवा से अपने मोबाइल हैंडसेट की असलियत और स्थिति जांचें।",
+             "https://ceir.sancharsaathi.gov.in/Device/SancharSaathiKym.jsp", "logo_sanchar_saathi.png", "guide_kym.png"),
+            ("Report Incoming International Call With Indian Number", "Sanchar Saathi",
+             "Report suspicious incoming international calls displaying Indian telephone numbers.",
+             "भारतीय नंबर दिखाने वाली संदिग्ध अंतरराष्ट्रीय कॉल की रिपोर्ट करें।",
+             "https://sancharsaathi.gov.in/InternationalCall/ReportIntCall.jsp", "logo_sanchar_saathi.png", "guide_intl_call.png"),
+            ("Find Wireline Internet Service Providers (ISPs)", "Sanchar Saathi",
+             "Find wireline internet service providers operating in the relevant location.",
+             "अपने क्षेत्र में काम करने वाले वायरलाइन इंटरनेट सेवा प्रदाता (ISP) खोजें।",
+             "https://sancharsaathi.gov.in/KnowYourIsp/display-isps.jsp", "logo_sanchar_saathi.png", "guide_isp.png"),
+            ("Trusted Contact Details", "Sanchar Saathi",
+             "Access trusted contact details of financial institutions and relevant organisations.",
+             "बैंकों/वित्तीय संस्थाओं और संबंधित संगठनों के भरोसेमंद संपर्क विवरण देखें।",
+             "https://sancharsaathi.gov.in/FinancialInstitutions/fiHome.jsp", "logo_sanchar_saathi.png", "guide_trusted_contacts.png"),
+        ],
+    },
+    {
+        "title": "Cyber Crime & Safety",
+        "title_hi": "साइबर क्राइम एवं सुरक्षा",
+        "portals": [
+            ("StopNCII.org", "StopNCII",
+             "Create a case to help prevent the sharing of intimate images without consent.",
+             "बिना सहमति के निजी/अंतरंग फोटो शेयर होने से रोकने के लिए केस बनाएं।",
+             "https://stopncii.org/create-your-case/", "logo_cyber_safety.png", "guide_stopncii.png"),
+            ("Take It Down", "NCMEC",
+             "Help remove or prevent the spread of explicit images involving minors.",
+             "नाबालिगों से जुड़ी आपत्तिजनक तस्वीरों को हटाने या फैलने से रोकने में मदद।",
+             "https://takeitdown.ncmec.org/", "logo_cyber_safety.png", "guide_take_it_down.png"),
+            ("Remove Personal Content from Google Search", "Google Search",
+             "Request removal of eligible personal information from Google Search results.",
+             "Google सर्च परिणामों से अपनी निजी जानकारी हटाने का अनुरोध करें।",
+             "https://support.google.com/websearch/answer/3143948", "logo_cyber_safety.png", "guide_google_personal_info.png"),
+            ("Remove Intimate Images From Google", "Google",
+             "Submit a request concerning eligible intimate or explicit personal content appearing in Google products.",
+             "Google पर दिख रही निजी/अंतरंग आपत्तिजनक सामग्री हटाने का अनुरोध करें।",
+             "https://support.google.com/legal/contact/lr_idmec", "logo_cyber_safety.png", "guide_google_intimate.png"),
+        ],
+    },
+    {
+        "title": "Government & Identity",
+        "title_hi": "सरकारी एवं पहचान संबंधी पोर्टल",
+        "portals": [
+            ("File an Appeal With GAC", "Grievance Appellate Committee • MeitY",
+             "Appeal against a social media / online platform when your grievance is not resolved properly.",
+             "सोशल मीडिया/ऑनलाइन प्लेटफॉर्म पर शिकायत का सही समाधान न मिलने पर अपील करें।",
+             "https://gac.gov.in/home/", "🏛️", "guide_gac.png"),
+            ("Consumer Help Line", "National Consumer Helpline • 1915",
+             "Register and track consumer complaints online, by toll-free 1915 or WhatsApp.",
+             "उपभोक्ता शिकायत ऑनलाइन, टोल-फ्री 1915 या WhatsApp पर दर्ज करें और स्थिति देखें।",
+             "https://consumerhelpline.gov.in/public/", "🛒", "guide_consumer.png"),
+            ("RBI Complaints / Grievance Redressal (14448)", "Reserve Bank of India",
+             "Escalate a complaint to the RBI Ombudsman if your bank does not resolve it in 30 days.",
+             "बैंक 30 दिन में शिकायत का समाधान न करे तो RBI लोकपाल (Ombudsman) के पास शिकायत करें।",
+             "https://rbi.org.in/Scripts/Complaints.aspx", "🏦", "guide_rbi.png"),
+            ("Lock / Unlock Aadhaar Biometrics", "UIDAI • myAadhaar",
+             "Lock your Aadhaar biometrics to prevent misuse, and unlock them only when needed.",
+             "आधार बायोमेट्रिक का दुरुपयोग रोकने के लिए उसे लॉक करें, ज़रूरत पड़ने पर ही अनलॉक करें।",
+             "https://myaadhaarbeta.uidai.gov.in/lock-unlock-biometrics/en", "🪪", "guide_aadhaar.png"),
+        ],
+    },
+    {
+        "title": "Social Media & Platforms",
+        "title_hi": "सोशल मीडिया एवं प्लेटफॉर्म",
+        "portals": [
+            ("WhatsApp India Grievance Channel", "WhatsApp",
+             "Access the official WhatsApp grievance channel for India.",
+             "भारत के लिए WhatsApp का आधिकारिक शिकायत चैनल।",
+             "https://help.whatsapp.com/requests/3211548285698839", "logo_whatsapp.png", "guide_whatsapp.png"),
+            ("X Account Access / Hacked Account", "X",
+             "Use the official account access form for hacked or compromised X accounts.",
+             "हैक हुए X अकाउंट को वापस पाने के लिए आधिकारिक फॉर्म।",
+             "https://help.x.com/en/forms/account-access/regain-access/hacked-or-compromised", "logo_x.png", None),
+            ("Instagram / Threads Impersonation", "Instagram / Threads",
+             "Report impersonation involving Instagram or Threads accounts.",
+             "Instagram या Threads पर आपके नाम से बने फर्जी अकाउंट की रिपोर्ट करें।",
+             "https://help.instagram.com/contact/636276399721841", "logo_instagram.png", "guide_instagram.png"),
+            ("Facebook Impostor / Other Issue", "Facebook",
+             "Report an impostor profile or other account-related issue through Facebook support.",
+             "फर्जी प्रोफाइल या अकाउंट से जुड़ी अन्य समस्या Facebook सपोर्ट पर रिपोर्ट करें।",
+             "https://www.facebook.com/help/contact/295309487309948", "logo_facebook.png", "guide_facebook.png"),
+            ("Recover a Hacked YouTube Channel", "YouTube",
+             "Follow YouTube's official recovery process for compromised channels.",
+             "हैक हुए YouTube चैनल को वापस पाने की आधिकारिक प्रक्रिया।",
+             "https://support.google.com/youtube/answer/76187", "logo_youtube.png", None),
+            ("Report a Compromised LinkedIn Account", "LinkedIn",
+             "Use LinkedIn's official help process for compromised accounts.",
+             "हैक हुए LinkedIn अकाउंट के लिए आधिकारिक सहायता प्रक्रिया।",
+             "https://www.linkedin.com/help/linkedin/answer/a1340402", "logo_linkedin.png", None),
+            ("Hacked / Compromised Snapchat Account", "Snapchat",
+             "Follow Snapchat's official account recovery and security process.",
+             "Snapchat अकाउंट वापस पाने और सुरक्षित करने की आधिकारिक प्रक्रिया।",
+             "https://help.snapchat.com/hc/en-us/articles/7012305621908-My-account-is-compromised", "logo_snapchat.png", None),
+            ("Telegram Support", "Telegram",
+             "Contact Telegram through its official support form for account and platform issues.",
+             "अकाउंट या प्लेटफॉर्म की समस्या के लिए Telegram का आधिकारिक सपोर्ट फॉर्म।",
+             "https://telegram.org/support", "logo_telegram.png", None),
+            ("Reddit Help / Support", "Reddit",
+             "Access Reddit's official help centre for account and platform support.",
+             "अकाउंट और प्लेटफॉर्म सहायता के लिए Reddit का आधिकारिक हेल्प सेंटर।",
+             "https://support.reddithelp.com/hc/en-us/p/redditor_help_center", "logo_reddit.png", None),
+            ("Report Something on Pinterest", "Pinterest",
+             "Report content or account-related issues using Pinterest's official support process.",
+             "Pinterest पर सामग्री या अकाउंट की समस्या की आधिकारिक रिपोर्ट।",
+             "https://help.pinterest.com/en/article/report-something-on-pinterest", "logo_pinterest.png", None),
+            ("Discord Support", "Discord",
+             "Access Discord's official support centre for account and safety-related issues.",
+             "अकाउंट और सुरक्षा संबंधी समस्याओं के लिए Discord का आधिकारिक सपोर्ट सेंटर।",
+             "https://support.discord.com/hc/en-us", "logo_discord.png", None),
+        ],
+    },
+]
+
 # --- 3. Awareness Booklet Content (Hindi & English) ---
 AWARENESS_SCAMS = {
     "hi": [
@@ -475,6 +694,14 @@ CONTENT = {
         "sec_complaint": "📝 1. शिकायत सेक्शन",
         "sec_services": "⚡ 2. त्वरित सेवाएं",
         "sec_awareness": "📚 3. साइबर जागरूकता",
+        "sec_portals": "🏛️ सभी महत्वपूर्ण सरकारी एवं सोशल मीडिया पोर्टल",
+        "portals_title": "सभी महत्वपूर्ण पोर्टल",
+        "portals_sub": "साइबर सुरक्षा, डिजिटल जांच और ऑनलाइन शिकायत निवारण के लिए महत्वपूर्ण आधिकारिक पोर्टल",
+        "portals_count": "पोर्टल उपलब्ध",
+        "portals_note": "⚠️ संवेदनशील जानकारी डालने से पहले हमेशा जांच लें कि आप आधिकारिक वेबसाइट पर ही हैं।",
+        "portals_word": "पोर्टल",
+        "open_portal": "↗ पोर्टल खोलें",
+        "step_guide": "📋 स्टेप गाइड",
         "btn_status": "📋 शिकायत स्थिति जांचें",
         "btn_report_suspect": "🚨 संदिग्ध की रिपोर्ट करें",
         "btn_search_suspect": "🔎 संदिग्ध खोजें (Search)",
@@ -596,6 +823,14 @@ CONTENT = {
         "sec_complaint": "📝 1. File a Complaint",
         "sec_services": "⚡ 2. Quick Services",
         "sec_awareness": "📚 3. Awareness Section",
+        "sec_portals": "🏛️ All Important Government & Social Media Portals",
+        "portals_title": "All Important Portals",
+        "portals_sub": "Important official portals for cyber safety, digital investigation and online grievance redressal",
+        "portals_count": "portals available",
+        "portals_note": "⚠️ Always verify that you are using the official website before submitting sensitive information.",
+        "portals_word": "portals",
+        "open_portal": "↗ Open Portal",
+        "step_guide": "📋 Step Guide",
         "btn_status": "📋 Check Complaint Status",
         "btn_report_suspect": "🚨 Report Suspect",
         "btn_search_suspect": "🔎 Suspect Search",
@@ -836,7 +1071,30 @@ p_col1.link_button(ui["btn_status"], CHECK_STATUS_LINK, width="stretch", type="s
 p_col2.link_button(ui["btn_report_suspect"], REPORT_SUSPECT_LINK, width="stretch", type="secondary")
 p_col3.link_button(ui["btn_search_suspect"], SUSPECT_SEARCH_LINK, width="stretch", type="secondary")
 
+# Row 3: 7th main button — All Important Government & Social Media Portals (full width)
+if main_buttons.button(
+    ui["sec_portals"],
+    width="stretch",
+    key="portals_btn",
+    type="primary" if st.session_state.active_section == "portals" else "secondary"
+):
+    st.session_state.active_section = "portals"
+    st.rerun()
+
 st.divider()
+
+PORTAL_IMG_DIR = os.path.join(BASE_DIR, "portal_images")
+
+@st.dialog("📋 Step Guide", width="large")
+def show_step_guide(title, guide_file, url):
+    """Pop-up window showing the step-by-step guide picture for one portal."""
+    st.markdown(f"### {title}")
+    guide_path = os.path.join(PORTAL_IMG_DIR, guide_file)
+    if os.path.exists(guide_path):
+        st.image(guide_path, width="stretch")
+    else:
+        st.info("Guide image not found. Please upload it to the portal_images folder.")
+    st.link_button(ui["open_portal"], url, width="stretch", type="primary")
 
 def ask_bot(user_text, prefix_markdown="", show_text=None):
     """Send a question to Gemini. Never crashes the page: on any failure the citizen
@@ -970,6 +1228,47 @@ elif st.session_state.active_section == "awareness":
     for guide_title, guide_body in AWARENESS_GUIDES[lang]:
         with st.expander(guide_title):
             st.markdown(guide_body)
+
+# ==================== SECTION 4: ALL IMPORTANT PORTALS ====================
+elif st.session_state.active_section == "portals":
+    total = sum(len(g["portals"]) for g in PORTAL_GROUPS)
+    st.markdown(
+        f'''<div class="portals-head">
+            <div>
+                <div class="portals-title">🏛️ {ui["portals_title"]}</div>
+                <div class="portals-sub">{ui["portals_sub"]}</div>
+            </div>
+            <div class="portals-count"><b>{total}</b> {ui["portals_count"]}</div>
+        </div>
+        <div class="portals-note">{ui["portals_note"]}</div>''',
+        unsafe_allow_html=True
+    )
+
+    with st.container(key="portals_section"):
+        for g_idx, group in enumerate(PORTAL_GROUPS):
+            g_title = group["title_hi"] if lang == "hi" else group["title"]
+            with st.expander(f"●  {g_title}  —  {len(group['portals'])} {ui['portals_word']}"):
+                cols = st.columns(2)
+                for p_idx, (title, source, desc_en, desc_hi, url, logo, guide) in enumerate(group["portals"]):
+                    with cols[p_idx % 2].container(key=f"pcard_{g_idx}_{p_idx}"):
+                        c_logo, c_text = st.columns([1, 4], vertical_alignment="center")
+                        logo_path = os.path.join(PORTAL_IMG_DIR, logo)
+                        if logo.endswith(".png") and os.path.exists(logo_path):
+                            c_logo.image(logo_path, width=48)
+                        else:
+                            c_logo.markdown(f'<div class="pcard-emoji">{logo if not logo.endswith(".png") else "🌐"}</div>', unsafe_allow_html=True)
+                        c_text.markdown(
+                            f'<div class="pcard-title">{title}</div><div class="pcard-source">{source}</div>',
+                            unsafe_allow_html=True
+                        )
+                        st.markdown(f'<div class="pcard-desc">{desc_hi if lang == "hi" else desc_en}</div>', unsafe_allow_html=True)
+                        if guide:
+                            b1, b2 = st.columns(2)
+                            b1.link_button(ui["open_portal"], url, width="stretch")
+                            if b2.button(ui["step_guide"], key=f"guide_{g_idx}_{p_idx}", width="stretch", type="primary"):
+                                show_step_guide(title, guide, url)
+                        else:
+                            st.link_button(ui["open_portal"], url, width="stretch")
 
 # --- 10. Warning Placed Below the Main Menu ---
 st.divider()
