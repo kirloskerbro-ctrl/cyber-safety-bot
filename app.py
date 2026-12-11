@@ -71,6 +71,7 @@ def apply_custom_styling():
     st.markdown(
         f"""
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
         .stApp {{
             background-color: #f8f9fc;
         }}
@@ -253,62 +254,131 @@ def apply_custom_styling():
             background: linear-gradient(135deg, #1E1B4B, #3730A3 50%, #155E75) !important;
         }}
 
-        /* ===== ALL IMPORTANT PORTALS SECTION ===== */
+        /* ===== ALL IMPORTANT PORTALS SECTION (Kokila font, bigger text, light colours) ===== */
+        .portals-head, .portals-note, .st-key-portals_section, .st-key-portals_section *,
+        div[role="dialog"], div[role="dialog"] * {{
+            font-family: 'Kokila', 'Noto Sans Devanagari', 'Source Sans Pro', sans-serif !important;
+        }}
         .portals-head {{
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: rgba(255,255,255,0.92); border: 1px solid #E5E7EB; border-radius: 12px;
-            padding: 14px 18px; margin-bottom: 10px; flex-wrap: wrap;
+            background: linear-gradient(135deg, #FEF9C3, #FFFFFF); border: 2px solid #FDE68A; border-radius: 14px;
+            padding: 16px 20px; margin-bottom: 10px; flex-wrap: wrap;
         }}
-        .portals-title {{ font-size: 24px; font-weight: 800; color: #0B1F33; }}
-        .portals-sub {{ font-size: 13px; color: #475569; }}
+        .portals-title {{ font-size: 25px; font-weight: 800; color: #0B1F33; }}
+        .portals-sub {{ font-size: 15px; color: #475569; }}
         .portals-count {{
-            border: 1px solid #CBD5E1; border-radius: 10px; padding: 8px 12px;
-            font-size: 13px; color: #334155; background: #FFFFFF; white-space: nowrap;
+            border: 2px solid #A7F3D0; border-radius: 12px; padding: 8px 14px;
+            font-size: 15px; color: #334155; background: #ECFDF5; white-space: nowrap;
         }}
-        .portals-count b {{ color: #0F766E; font-size: 16px; }}
+        .portals-count b {{ color: #0F766E; font-size: 17px; }}
         .portals-note {{
-            background: #FBEFEA; color: #9F1D1D; border-left: 4px solid #B91C1C;
-            border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px;
+            background: #FEF2F2; color: #B91C1C; border-left: 5px solid #F87171;
+            border-radius: 8px; padding: 10px 14px; font-size: 15px; margin-bottom: 14px;
         }}
-        /* Group headers (dark navy bars) */
+        /* Group bars — each group its own light colour */
         .st-key-portals_section div[data-testid="stExpander"] {{
-            border: 1px solid #0B1F33 !important; border-radius: 10px !important;
-            overflow: hidden; margin-bottom: 10px;
+            border-radius: 12px !important; overflow: hidden; margin-bottom: 10px;
         }}
-        .st-key-portals_section div[data-testid="stExpander"] summary {{
-            background: #0B1F33 !important; padding: 14px 16px !important;
-        }}
+        .st-key-portals_section div[data-testid="stExpander"] summary {{ padding: 14px 16px !important; }}
         .st-key-portals_section div[data-testid="stExpander"] summary,
         .st-key-portals_section div[data-testid="stExpander"] summary * {{
-            color: #FFFFFF !important; fill: #FFFFFF !important;
-            font-weight: 700 !important; font-size: 16px !important;
+            font-weight: 800 !important; font-size: 18px !important;
         }}
-        .st-key-portals_section div[data-testid="stExpander"] summary:hover {{ background: #13314F !important; }}
-        /* Portal cards (light mint, teal top border) */
+        .st-key-portals_section div[data-testid="stExpander"] summary:hover {{ filter: brightness(0.96); }}
+        .st-key-pgroup_0 div[data-testid="stExpander"] {{ border: 2px solid #93C5FD !important; background: #EFF6FF !important; }}
+        .st-key-pgroup_0 div[data-testid="stExpander"] summary {{ background: #DBEAFE !important; }}
+        .st-key-pgroup_0 div[data-testid="stExpander"] summary,
+        .st-key-pgroup_0 div[data-testid="stExpander"] summary * {{ color: #1E3A8A !important; fill: #1E3A8A !important; }}
+        .st-key-pgroup_1 div[data-testid="stExpander"] {{ border: 2px solid #FDBA74 !important; background: #FFF7ED !important; }}
+        .st-key-pgroup_1 div[data-testid="stExpander"] summary {{ background: #FFEDD5 !important; }}
+        .st-key-pgroup_1 div[data-testid="stExpander"] summary,
+        .st-key-pgroup_1 div[data-testid="stExpander"] summary * {{ color: #9A3412 !important; fill: #9A3412 !important; }}
+        .st-key-pgroup_2 div[data-testid="stExpander"] {{ border: 2px solid #F9A8D4 !important; background: #FDF2F8 !important; }}
+        .st-key-pgroup_2 div[data-testid="stExpander"] summary {{ background: #FCE7F3 !important; }}
+        .st-key-pgroup_2 div[data-testid="stExpander"] summary,
+        .st-key-pgroup_2 div[data-testid="stExpander"] summary * {{ color: #9D174D !important; fill: #9D174D !important; }}
+        .st-key-pgroup_3 div[data-testid="stExpander"] {{ border: 2px solid #86EFAC !important; background: #F0FDF4 !important; }}
+        .st-key-pgroup_3 div[data-testid="stExpander"] summary {{ background: #DCFCE7 !important; }}
+        .st-key-pgroup_3 div[data-testid="stExpander"] summary,
+        .st-key-pgroup_3 div[data-testid="stExpander"] summary * {{ color: #166534 !important; fill: #166534 !important; }}
+        .st-key-pgroup_4 div[data-testid="stExpander"] {{ border: 2px solid #C4B5FD !important; background: #F5F3FF !important; }}
+        .st-key-pgroup_4 div[data-testid="stExpander"] summary {{ background: #EDE9FE !important; }}
+        .st-key-pgroup_4 div[data-testid="stExpander"] summary,
+        .st-key-pgroup_4 div[data-testid="stExpander"] summary * {{ color: #5B21B6 !important; fill: #5B21B6 !important; }}
+        /* Portal cards — white with soft colour edge */
         [class*="st-key-pcard_"] {{
-            background: linear-gradient(135deg, #F0FDFA, #E6FFFB) !important;
-            border: 1px solid #99F6E4 !important; border-top: 4px solid #0F766E !important;
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important; border-top: 4px solid #5EEAD4 !important;
             border-radius: 12px !important; padding: 12px !important; margin-bottom: 6px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
         }}
         [class*="st-key-pcard_"] img {{ border-radius: 8px; background: #FFFFFF; }}
-        .pcard-emoji {{ font-size: 34px; text-align: center; }}
-        .pcard-title {{ font-weight: 800; font-size: 15px; color: #0B1F33; line-height: 1.3; }}
-        .pcard-source {{ font-size: 12px; color: #475569; font-weight: 600; }}
-        .pcard-desc {{ font-size: 13px; color: #334155; margin: 2px 0 6px 0; min-height: 36px; }}
-        /* "Open Portal" — white with teal outline */
+        .pcard-emoji {{ font-size: 36px; text-align: center; }}
+        .pcard-title {{ font-weight: 800; font-size: 16px; color: #0B1F33; line-height: 1.25; }}
+        .pcard-source {{ font-size: 13px; color: #64748B; font-weight: 700; }}
+        .pcard-desc {{ font-size: 15px; color: #334155; margin: 4px 0 8px 0; min-height: 44px; line-height: 1.35; }}
+        /* "Open Portal" — light sky blue */
         [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] {{
-            background: #FFFFFF !important; color: #0F766E !important;
-            border: 2px solid #0F766E !important; box-shadow: none !important;
-            font-size: 14px !important; padding: 8px 10px !important;
+            background: #E0F2FE !important; color: #075985 !important;
+            border: 2px solid #7DD3FC !important; box-shadow: none !important;
+            font-size: 15px !important; padding: 8px 10px !important;
         }}
-        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] * {{ color: #0F766E !important; }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] * {{ color: #075985 !important; font-size: 15px !important; font-weight: 800 !important; }}
         [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover {{
-            background: #0F766E !important; border-color: #0F766E !important;
+            background: #BAE6FD !important; border-color: #38BDF8 !important;
         }}
-        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover * {{ color: #FFFFFF !important; }}
-        /* "Step Guide" — red */
+        /* "Step Guide" — light rose */
         [class*="st-key-pcard_"] div.stButton > button[kind="primary"] {{
-            font-size: 14px !important; padding: 8px 10px !important;
+            background: #FFE4E6 !important; color: #9F1239 !important;
+            border: 2px solid #FDA4AF !important; box-shadow: none !important;
+            font-size: 15px !important; padding: 8px 10px !important;
+        }}
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] * {{ color: #9F1239 !important; font-size: 15px !important; font-weight: 800 !important; }}
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"]:hover {{
+            background: #FECDD3 !important; border-color: #FB7185 !important;
+        }}
+
+        /* ===== STEP GUIDE POP-UP (bigger Kokila text) ===== */
+        .sg-head {{
+            background: linear-gradient(135deg, #CCFBF1, #E0F2FE); color: #0F3D3A; border-radius: 10px; padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 12px; border: 2px solid #5EEAD4;
+        }}
+        .sg-title {{ font-weight: 800; font-size: 19px; }}
+        .sg-badge {{
+            border: 1.5px dashed #D97706; color: #B45309; background: #FEF3C7; border-radius: 20px;
+            padding: 3px 12px; font-size: 13px; font-weight: 700;
+        }}
+        .sg-note {{
+            background: #F1EBDD; border-left: 5px solid #1F2937; border-radius: 6px;
+            padding: 10px 14px; font-weight: 600; font-size: 15px; color: #1F2937; margin: 8px 0 12px 0;
+        }}
+        .sg-bar {{
+            background: linear-gradient(90deg, #DDD6FE, #EDE9FE 60%, rgba(255,255,255,0));
+            color: #4C1D95; font-weight: 800; padding: 8px 14px; border-radius: 6px;
+            margin: 12px 0 8px 0; font-size: 16px;
+        }}
+        ol.sg-steps {{ counter-reset: sg; list-style: none; padding-left: 0; margin: 0; }}
+        ol.sg-steps li {{
+            min-height: 38px; line-height: 1.5; margin-bottom: 4px;
+            counter-increment: sg; position: relative; padding: 4px 0 4px 44px;
+            font-size: 16px; font-weight: 500; color: #111827;
+        }}
+        ol.sg-steps li::before {{
+            content: counter(sg); position: absolute; left: 0; top: 4px;
+            width: 30px; height: 30px; border: 1.5px dashed #0F766E; border-radius: 50%;
+            color: #0F766E; font-weight: 700; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }}
+        ul.sg-warn {{ list-style: none; padding-left: 0; margin: 0; }}
+        ul.sg-warn li {{
+            min-height: 38px; line-height: 1.5; margin-bottom: 4px;
+            position: relative; padding: 4px 0 4px 44px; color: #DC2626; font-size: 16px; font-weight: 500;
+        }}
+        ul.sg-warn li::before {{
+            content: "⚠"; position: absolute; left: 0; top: 4px;
+            width: 30px; height: 30px; border: 1.5px dashed #F87171; border-radius: 50%;
+            color: #DC2626; font-size: 13px; display: flex; align-items: center; justify-content: center;
         }}
 
         /* ===== LANGUAGE SELECTION CARD ===== */
@@ -431,8 +501,8 @@ SOCIAL_MEDIA_LINKS = {
 }
 
 # --- All Important Government & Social Media Portals (same order as the Google Doc) ---
-# Each portal: (title, source, English description, Hindi description, link, logo file, step-guide image or None)
-# Images live in the "portal_images" folder of the repo.
+# Each portal: (title, source, English description, Hindi description, link, logo file, step-guide id or None)
+# Logos live in the "portal_images" folder; step-guide text is in STEP_GUIDES below.
 PORTAL_GROUPS = [
     {
         "title": "UPI Related Complaints Portal",
@@ -441,11 +511,11 @@ PORTAL_GROUPS = [
             ("UPI Dispute Redressal Mechanism (Wrong UPI Transaction)", "NPCI • UPI",
              "Use the official UPI dispute mechanism for reporting an incorrect or disputed UPI transaction.",
              "गलत या विवादित UPI लेनदेन की शिकायत के लिए आधिकारिक UPI विवाद निवारण व्यवस्था।",
-             "https://www.npci.org.in/upi-complaint", "logo_upi.png", "guide_upi_dispute.jpg"),
+             "https://www.npci.org.in/upi-complaint", "logo_upi.png", "upi_dispute"),
             ("UPI Autopay Mandate Management", "NPCI • UPI",
              "Access information and support for UPI AutoPay mandates and recurring payment instructions.",
              "UPI AutoPay मैंडेट और बार-बार कटने वाले भुगतान (Recurring Payment) की जानकारी व सहायता।",
-             "https://www.upihelp.npci.org.in/", "logo_upi.png", "guide_upi_autopay.jpg"),
+             "https://www.upihelp.npci.org.in/", "logo_upi.png", "upi_autopay"),
         ],
     },
     {
@@ -455,31 +525,31 @@ PORTAL_GROUPS = [
             ("Block Your Lost / Stolen Mobile Handset", "Sanchar Saathi • CEIR",
              "Block a lost or stolen mobile handset through the official CEIR service.",
              "गुम या चोरी हुए मोबाइल को आधिकारिक CEIR सेवा से ब्लॉक करें।",
-             "https://sancharsaathi.gov.in/Home/ceir-services.jsp", "logo_sanchar_saathi.png", "guide_block_lost_mobile.jpg"),
+             "https://sancharsaathi.gov.in/Home/ceir-services.jsp", "logo_sanchar_saathi.png", "block_lost_mobile"),
             ("CHAKSHU — Report Suspected Fraud Communication", "Sanchar Saathi",
              "Report suspected fraudulent communications received through calls, SMS or other channels.",
              "कॉल, SMS या अन्य माध्यम से आए संदिग्ध धोखाधड़ी संदेशों की रिपोर्ट करें।",
-             "https://sancharsaathi.gov.in/sfc/", "logo_sanchar_saathi.png", "guide_chakshu.png"),
+             "https://sancharsaathi.gov.in/sfc/", "logo_sanchar_saathi.png", "chakshu"),
             ("Know Mobile Connections in Your Name", "TAFCOP",
              "Check mobile connections issued in your name and identify connections that you do not recognise.",
              "अपने नाम पर जारी मोबाइल कनेक्शन जांचें और अनजान कनेक्शन की पहचान करें।",
-             "https://tafcop.sancharsaathi.gov.in/telecomUser/", "logo_sanchar_saathi.png", "guide_tafcop.png"),
+             "https://tafcop.sancharsaathi.gov.in/telecomUser/", "logo_sanchar_saathi.png", "tafcop"),
             ("Know Genuineness of Your Mobile Handset", "CEIR / Sanchar Saathi",
              "Verify the authenticity and status of your mobile handset using the official service.",
              "आधिकारिक सेवा से अपने मोबाइल हैंडसेट की असलियत और स्थिति जांचें।",
-             "https://ceir.sancharsaathi.gov.in/Device/SancharSaathiKym.jsp", "logo_sanchar_saathi.png", "guide_kym.png"),
+             "https://ceir.sancharsaathi.gov.in/Device/SancharSaathiKym.jsp", "logo_sanchar_saathi.png", "kym"),
             ("Report Incoming International Call With Indian Number", "Sanchar Saathi",
              "Report suspicious incoming international calls displaying Indian telephone numbers.",
              "भारतीय नंबर दिखाने वाली संदिग्ध अंतरराष्ट्रीय कॉल की रिपोर्ट करें।",
-             "https://sancharsaathi.gov.in/InternationalCall/ReportIntCall.jsp", "logo_sanchar_saathi.png", "guide_intl_call.png"),
+             "https://sancharsaathi.gov.in/InternationalCall/ReportIntCall.jsp", "logo_sanchar_saathi.png", "intl_call"),
             ("Find Wireline Internet Service Providers (ISPs)", "Sanchar Saathi",
              "Find wireline internet service providers operating in the relevant location.",
              "अपने क्षेत्र में काम करने वाले वायरलाइन इंटरनेट सेवा प्रदाता (ISP) खोजें।",
-             "https://sancharsaathi.gov.in/KnowYourIsp/display-isps.jsp", "logo_sanchar_saathi.png", "guide_isp.png"),
+             "https://sancharsaathi.gov.in/KnowYourIsp/display-isps.jsp", "logo_sanchar_saathi.png", "isp"),
             ("Trusted Contact Details", "Sanchar Saathi",
              "Access trusted contact details of financial institutions and relevant organisations.",
              "बैंकों/वित्तीय संस्थाओं और संबंधित संगठनों के भरोसेमंद संपर्क विवरण देखें।",
-             "https://sancharsaathi.gov.in/FinancialInstitutions/fiHome.jsp", "logo_sanchar_saathi.png", "guide_trusted_contacts.png"),
+             "https://sancharsaathi.gov.in/FinancialInstitutions/fiHome.jsp", "logo_sanchar_saathi.png", "trusted_contacts"),
         ],
     },
     {
@@ -489,19 +559,19 @@ PORTAL_GROUPS = [
             ("StopNCII.org", "StopNCII",
              "Create a case to help prevent the sharing of intimate images without consent.",
              "बिना सहमति के निजी/अंतरंग फोटो शेयर होने से रोकने के लिए केस बनाएं।",
-             "https://stopncii.org/create-your-case/", "logo_cyber_safety.png", "guide_stopncii.png"),
+             "https://stopncii.org/create-your-case/", "logo_cyber_safety.png", "stopncii"),
             ("Take It Down", "NCMEC",
              "Help remove or prevent the spread of explicit images involving minors.",
              "नाबालिगों से जुड़ी आपत्तिजनक तस्वीरों को हटाने या फैलने से रोकने में मदद।",
-             "https://takeitdown.ncmec.org/", "logo_cyber_safety.png", "guide_take_it_down.png"),
+             "https://takeitdown.ncmec.org/", "logo_cyber_safety.png", "take_it_down"),
             ("Remove Personal Content from Google Search", "Google Search",
              "Request removal of eligible personal information from Google Search results.",
              "Google सर्च परिणामों से अपनी निजी जानकारी हटाने का अनुरोध करें।",
-             "https://support.google.com/websearch/answer/3143948", "logo_cyber_safety.png", "guide_google_personal_info.png"),
+             "https://support.google.com/websearch/answer/3143948", "logo_cyber_safety.png", "google_personal_info"),
             ("Remove Intimate Images From Google", "Google",
              "Submit a request concerning eligible intimate or explicit personal content appearing in Google products.",
              "Google पर दिख रही निजी/अंतरंग आपत्तिजनक सामग्री हटाने का अनुरोध करें।",
-             "https://support.google.com/legal/contact/lr_idmec", "logo_cyber_safety.png", "guide_google_intimate.png"),
+             "https://support.google.com/legal/contact/lr_idmec", "logo_cyber_safety.png", "google_intimate"),
         ],
     },
     {
@@ -511,19 +581,19 @@ PORTAL_GROUPS = [
             ("File an Appeal With GAC", "Grievance Appellate Committee • MeitY",
              "Appeal against a social media / online platform when your grievance is not resolved properly.",
              "सोशल मीडिया/ऑनलाइन प्लेटफॉर्म पर शिकायत का सही समाधान न मिलने पर अपील करें।",
-             "https://gac.gov.in/home/", "🏛️", "guide_gac.png"),
+             "https://gac.gov.in/home/", "🏛️", "gac"),
             ("Consumer Help Line", "National Consumer Helpline • 1915",
              "Register and track consumer complaints online, by toll-free 1915 or WhatsApp.",
              "उपभोक्ता शिकायत ऑनलाइन, टोल-फ्री 1915 या WhatsApp पर दर्ज करें और स्थिति देखें।",
-             "https://consumerhelpline.gov.in/public/", "🛒", "guide_consumer.png"),
+             "https://consumerhelpline.gov.in/public/", "🛒", "consumer"),
             ("RBI Complaints / Grievance Redressal (14448)", "Reserve Bank of India",
              "Escalate a complaint to the RBI Ombudsman if your bank does not resolve it in 30 days.",
              "बैंक 30 दिन में शिकायत का समाधान न करे तो RBI लोकपाल (Ombudsman) के पास शिकायत करें।",
-             "https://rbi.org.in/Scripts/Complaints.aspx", "🏦", "guide_rbi.png"),
+             "https://rbi.org.in/Scripts/Complaints.aspx", "🏦", "rbi"),
             ("Lock / Unlock Aadhaar Biometrics", "UIDAI • myAadhaar",
              "Lock your Aadhaar biometrics to prevent misuse, and unlock them only when needed.",
              "आधार बायोमेट्रिक का दुरुपयोग रोकने के लिए उसे लॉक करें, ज़रूरत पड़ने पर ही अनलॉक करें।",
-             "https://myaadhaarbeta.uidai.gov.in/lock-unlock-biometrics/en", "🪪", "guide_aadhaar.png"),
+             "https://myaadhaarbeta.uidai.gov.in/lock-unlock-biometrics/en", "🪪", "aadhaar"),
         ],
     },
     {
@@ -533,7 +603,7 @@ PORTAL_GROUPS = [
             ("WhatsApp India Grievance Channel", "WhatsApp",
              "Access the official WhatsApp grievance channel for India.",
              "भारत के लिए WhatsApp का आधिकारिक शिकायत चैनल।",
-             "https://help.whatsapp.com/requests/3211548285698839", "logo_whatsapp.png", "guide_whatsapp.png"),
+             "https://help.whatsapp.com/requests/3211548285698839", "logo_whatsapp.png", "whatsapp"),
             ("X Account Access / Hacked Account", "X",
              "Use the official account access form for hacked or compromised X accounts.",
              "हैक हुए X अकाउंट को वापस पाने के लिए आधिकारिक फॉर्म।",
@@ -541,11 +611,11 @@ PORTAL_GROUPS = [
             ("Instagram / Threads Impersonation", "Instagram / Threads",
              "Report impersonation involving Instagram or Threads accounts.",
              "Instagram या Threads पर आपके नाम से बने फर्जी अकाउंट की रिपोर्ट करें।",
-             "https://help.instagram.com/contact/636276399721841", "logo_instagram.png", "guide_instagram.png"),
+             "https://help.instagram.com/contact/636276399721841", "logo_instagram.png", "instagram"),
             ("Facebook Impostor / Other Issue", "Facebook",
              "Report an impostor profile or other account-related issue through Facebook support.",
              "फर्जी प्रोफाइल या अकाउंट से जुड़ी अन्य समस्या Facebook सपोर्ट पर रिपोर्ट करें।",
-             "https://www.facebook.com/help/contact/295309487309948", "logo_facebook.png", "guide_facebook.png"),
+             "https://www.facebook.com/help/contact/295309487309948", "logo_facebook.png", "facebook"),
             ("Recover a Hacked YouTube Channel", "YouTube",
              "Follow YouTube's official recovery process for compromised channels.",
              "हैक हुए YouTube चैनल को वापस पाने की आधिकारिक प्रक्रिया।",
@@ -577,6 +647,290 @@ PORTAL_GROUPS = [
         ],
     },
 ]
+
+# --- Step Guides (written from the step-guide photos in the Google Doc) ---
+# Each guide: badge (short urgent tip), optional intro, steps ("क्या करें — Step by Step"),
+# precautions ("ज़रूरी सावधानियाँ"), optional footer note.
+STEP_GUIDES = {
+    "upi_dispute": {
+        "title": "UPI Wrong Transaction",
+        "badge": "तुरंत करें — पहले 24 घंटे सबसे ज़रूरी",
+        "intro": "Use the official UPI dispute mechanism when a transaction is incorrect, unauthorised or disputed.",
+        "steps": [
+            "Click the link for queries related to UPI Transactions & UPI Mandates, फिर complaint type select करके form भरें।",
+            "Transaction ID, amount, date-time और screenshot तुरंत सुरक्षित रखें।",
+            "अपने बैंक या UPI app (PhonePe/GPay/Paytm) की customer care को तुरंत call करके transaction fraud होने की सूचना दें।",
+            "बैंक से request करें कि transaction को hold/reverse करने की process शुरू की जाए।",
+            "NPCI के official UPI complaint portal पर formal complaint file करें।",
+            "साथ ही 1930 (National Cyber Crime Helpline) पर भी call करके complaint register करें — पैसा freeze होने के chances बढ़ जाते हैं।",
+        ],
+        "precautions": [
+            "किसी को भी OTP, UPI PIN या CVV फोन/मैसेज पर कभी न बताएं — बैंक कभी नहीं मांगता।",
+            "Screenshot और chat/call records delete न करें, ये सबूत के तौर पर काम आएंगे।",
+            "\"Refund\" या \"reverse\" के नाम पर आया कोई भी नया QR code या payment request scan न करें — ये दोबारा fraud होता है।",
+            "Unknown app (screen-sharing/remote access) install करने से बचें।",
+        ],
+        "footer": "For an unauthorised financial transaction, immediately inform your bank or payment service provider as well.",
+    },
+    "upi_autopay": {
+        "title": "UPI Autopay Mandate Management",
+        "badge": "तुरंत करें — पहले 24 घंटे सबसे ज़रूरी",
+        "steps": [
+            "अपना mobile number type करें और security verification पूरा करें।",
+            "Checkbox select करके Continue पर क्लिक करें।",
+            "Get OTP पर क्लिक करके OTP प्राप्त करें।",
+            "OTP डालकर login करें, फिर पोर्टल में अपनी problem के अनुसार संबंधित Tab पर जाएं।",
+        ],
+        "precautions": [
+            "किसी को भी OTP, UPI PIN या CVV फोन/मैसेज पर कभी न बताएं — बैंक कभी नहीं मांगता।",
+            "Screenshot और chat/call records delete न करें, ये सबूत के तौर पर काम आएंगे।",
+            "\"Refund\" या \"reverse\" के नाम पर आया कोई भी नया QR code या payment request scan न करें — ये दोबारा fraud होता है।",
+            "Unknown app (screen-sharing/remote access) install करने से बचें।",
+        ],
+    },
+    "block_lost_mobile": {
+        "title": "Block Your Lost / Stolen Mobile Handset",
+        "badge": "फ़ोन खोते ही तुरंत करें",
+        "steps": [
+            "सबसे पहले नज़दीकी पुलिस स्टेशन में FIR/GD entry दर्ज कराएं और उसकी copy रखें।",
+            "अपने mobile number को किसी दूसरे फ़ोन से तुरंत बैंक/UPI apps से inform करें ताकि misuse रोका जा सके।",
+            "CEIR (Sanchar Saathi) पोर्टल पर जाकर IMEI number की मदद से हैंडसेट को block करें।",
+            "फ़ोन मिलने पर उसी पोर्टल से unblock भी कर सकते हैं।",
+            "जुड़े हुए Google/Apple account को किसी और device से 'sign out' या 'erase device' करें।",
+        ],
+        "precautions": [
+            "IMEI number पहले से नोट करके रखें (Settings > About Phone या box पर लिखा होता है)।",
+            "फ़ोन में saved passwords, banking apps तुरंत दूसरे डिवाइस से logout/change करें।",
+            "SIM card को भी अपने telecom operator से block करवाएं ताकि OTP का गलत इस्तेमाल न हो।",
+        ],
+    },
+    "chakshu": {
+        "title": "CHAKSHU — Report Suspected Fraud Communication",
+        "badge": "जितनी जल्दी हो, रिपोर्ट करें",
+        "steps": [
+            "10-digit mobile number दर्ज करें।",
+            "Captcha भरें और OTP प्राप्त करें (Get OTP)।",
+            "OTP भरकर Login करें।",
+        ],
+        "precautions": [
+            "यहाँ आपके मोबाइल नंबर से लिंक अन्य नंबर दिखाई देंगे — अगर कोई नंबर आपका नहीं है, तो उसे तुरंत रिपोर्ट करें।",
+        ],
+    },
+    "tafcop": {
+        "title": "Know Mobile Connections in Your Name",
+        "badge": "आपके नाम पर कितने कनेक्शन हैं, जानें",
+        "steps": [
+            "10-digit mobile number दर्ज करें।",
+            "Captcha भरें और OTP प्राप्त करें (Get OTP)।",
+            "OTP भरकर Login करें।",
+        ],
+        "precautions": [
+            "यहाँ आपके मोबाइल नंबर से लिंक अन्य नंबर दिखाई देंगे — अगर कोई नंबर आपका नहीं है, तो उसे तुरंत रिपोर्ट करें।",
+        ],
+    },
+    "kym": {
+        "title": "Know Genuineness of Your Mobile Handset",
+        "badge": "अपने मोबाइल हैंडसेट की असलियत जानें",
+        "steps": [
+            "Captcha और mobile number दर्ज करें।",
+            "OTP प्राप्त करें और submit करें।",
+            "अपने हैंडसेट का IMEI number दर्ज करके submit करें।",
+        ],
+        "precautions": [
+            "यहाँ से आप जान सकते हैं कि आपका मोबाइल हैंडसेट चोरी या रिपोर्टेड तो नहीं है — नया/सेकंड-हैंड फ़ोन लेने से पहले ज़रूर चेक करें।",
+        ],
+    },
+    "intl_call": {
+        "title": "International Call Reporting",
+        "badge": "पिछले 30 दिनों के भीतर की कॉल ही report करें",
+        "steps": [
+            "Indian number से आने वाली suspected international call को report करें।",
+            "Receiving mobile number, call में दिखा Indian number, call की date/time और country की जानकारी भरें।",
+        ],
+        "precautions": [
+            "Report सिर्फ पिछले 30 दिनों के भीतर आई कॉल के लिए ही की जा सकती है।",
+            "Online report के अलावा 1963 या 1800110420 पर भी report कर सकते हैं।",
+        ],
+    },
+    "isp": {
+        "title": "Find Wireline Internet Service Providers (ISPs)",
+        "badge": "नया कनेक्शन लेने से पहले जानकारी लें",
+        "steps": [
+            "नया broadband/fiber connection लेने से पहले अपने area में उपलब्ध wireline ISPs जानने के लिए इस सेवा का उपयोग करें।",
+            "अपने area का pin code दर्ज करें।",
+            "उस एरिया में उपलब्ध सभी सेवाओं की सूची देखें।",
+        ],
+        "precautions": [],
+    },
+    "trusted_contacts": {
+        "title": "Trusted Contact Details",
+        "badge": "Contact details verify करने के लिए इस्तेमाल करें",
+        "steps": [
+            "किसी Bank या Financial Institution की trusted contact details verify करने के लिए इस सेवा का उपयोग करें।",
+            "खासकर तब उपयोग करें जब किसी financial institution की website, email या contact number की authenticity check करनी हो।",
+        ],
+        "precautions": [
+            "इसे Bank के पूरी तरह genuine होने की गारंटी न मानें — यह केवल official/trusted contact details verify करने में मदद करता है।",
+        ],
+    },
+    "stopncii": {
+        "title": "StopNCII.org",
+        "badge": "जितनी जल्दी हो सके कार्रवाई करें",
+        "steps": [
+            "घबराएं नहीं — ये platform बिना image कहीं भेजे, सिर्फ एक digital 'hash/fingerprint' के ज़रिए काम करता है, इसलिए content safe रहता है।",
+            "StopNCII.org पर जाकर case create करें ताकि उस image/video को participating platforms (Facebook, Instagram आदि) पर future में upload होने से रोका जा सके।",
+            "साथ ही National Cyber Crime Reporting Portal पर भी formal complaint दर्ज करें।",
+            "अगर कोई specific व्यक्ति blackmail/threaten कर रहा है, उसके messages का सबूत सुरक्षित रखें और पुलिस को सूचित करें।",
+        ],
+        "precautions": [
+            "Blackmailer को पैसे देने से बचें — अक्सर demand बार-बार बढ़ती जाती है।",
+            "किसी अनजान व्यक्ति से video call या personal content शेयर करने से पहले हमेशा सावधानी बरतें।",
+            "इस विषय में अकेले संघर्ष न करें — किसी भरोसेमंद व्यक्ति या counsellor से बात करना मददगार होता है।",
+        ],
+    },
+    "take_it_down": {
+        "title": "Take It Down",
+        "badge": "जितनी जल्दी हो सके कार्रवाई करें",
+        "steps": [
+            "ये service खासतौर पर उन मामलों के लिए है जहाँ content 18 साल की उम्र से पहले लिया/शेयर हुआ हो।",
+            "Take It Down पोर्टल पर जाकर case submit करें — बिना असली image अपलोड किए, secure hash के ज़रिए ही process होता है।",
+            "साथ ही National Cyber Crime Reporting Portal (Child/Women related section) पर भी complaint दर्ज करें।",
+            "किसी भरोसेमंद बड़े (parent/guardian/teacher) को स्थिति के बारे में बताना मददगार होगा।",
+        ],
+        "precautions": [
+            "किसी भी दबाव या धमकी में आकर पैसे या और content शेयर न करें।",
+            "Screenshots और messages को सबूत के तौर पर सुरक्षित रखें, डिलीट न करें।",
+            "अकेले डील करने की कोशिश न करें — तुरंत किसी विश्वसनीय adult से मदद लें।",
+        ],
+    },
+    "google_personal_info": {
+        "title": "Remove Personal Content from Google Search",
+        "badge": "Content Removal Request",
+        "steps": [
+            "Private, sensitive या sexual content के लिए removal request करें।",
+            "\"Start removal request\" पर जाकर प्रक्रिया शुरू करें।",
+            "आप स्वयं या अपने representative के ज़रिए भी request कर सकते हैं।",
+            "Under-18 nude/sexual content को कोई भी व्यक्ति report कर सकता है।",
+            "Google request की समीक्षा करके अपनी policy के अनुसार निर्णय लेता है।",
+            "अगर website ने content हटा दिया है पर Google में अभी भी दिख रहा है, तो \"Outdated Content Refresh\" इस्तेमाल करें।",
+            "Copyright, trademark या अन्य legal issue के लिए Legal Removal Request का विकल्प अलग से उपलब्ध है।",
+        ],
+        "precautions": [
+            "Google Search से result हटना और original website से content हटना अलग-अलग चीज़ें हैं।",
+            "Google से URL हट सकता है, लेकिन original website से content हटाने के लिए उस website/platform की अपनी removal process भी इस्तेमाल करनी पड़ सकती है।",
+        ],
+    },
+    "google_intimate": {
+        "title": "Remove Intimate Images From Google",
+        "badge": "जितनी जल्दी हो सके request करें",
+        "steps": [
+            "Private, sensitive या sexual content के लिए removal request करें।",
+            "\"Start removal request\" पर जाकर प्रक्रिया शुरू करें।",
+            "आप स्वयं या अपने representative के ज़रिए भी request कर सकते हैं।",
+            "Under-18 nude/sexual content को कोई भी व्यक्ति report कर सकता है।",
+            "Google request की समीक्षा करके अपनी policy के अनुसार निर्णय लेता है।",
+            "अगर website ने content हटा दिया है पर Google में अभी भी दिख रहा है, तो \"Outdated Content Refresh\" इस्तेमाल करें।",
+            "Copyright, trademark या अन्य legal issue के लिए Legal Removal Request का विकल्प अलग से उपलब्ध है।",
+        ],
+        "precautions": [
+            "Google Search से result हटना और original website से content हटना अलग-अलग चीज़ें हैं।",
+            "Google से URL हट सकता है, लेकिन original website से content हटाने के लिए उस website/platform की अपनी removal process भी इस्तेमाल करनी पड़ सकती है।",
+        ],
+    },
+    "gac": {
+        "title": "File an Appeal With GAC",
+        "badge": "Appeal Process",
+        "steps": [
+            "Intermediary (platform) से grievance का उचित समाधान न मिलने पर यहाँ Appeal File करें।",
+            "Registered Mobile Number + Captcha से Appellant Login करें।",
+            "Appeal file करें और उसका status online track करें।",
+            "ज़रूरत पड़ने पर Registered mobile number भी बदल सकते हैं।",
+        ],
+        "precautions": [],
+    },
+    "consumer": {
+        "title": "Consumer Help Line",
+        "badge": "Grievance Registration",
+        "steps": [
+            "Online grievance register करें और उसका status track करें।",
+            "शिकायत से संबंधित documents अपलोड करें।",
+            "Toll-Free 1915 पर सुबह 8 बजे से रात 8 बजे तक कॉल कर सकते हैं।",
+            "WhatsApp या SMS के ज़रिए भी +91 88000 1915 पर शिकायत दर्ज कर सकते हैं।",
+            "UMANG App के माध्यम से भी शिकायत दर्ज की जा सकती है।",
+        ],
+        "precautions": [],
+    },
+    "rbi": {
+        "title": "RBI Complaints / Grievance Redressal (14448)",
+        "badge": "बैंक से जवाब न मिले तो 30 दिन बाद escalate करें",
+        "steps": [
+            "सबसे पहले अपने बैंक की internal grievance/customer care में शिकायत दर्ज करें और complaint number लें।",
+            "अगर 30 दिन में संतोषजनक समाधान नहीं मिलता, RBI के Complaint Management System (CMS) पर Ombudsman के पास शिकायत दर्ज करें।",
+            "ज़रूरी documents (statement, complaint copy, bank का reply) साथ में अपलोड करें।",
+            "आप 14448 पर कॉल करके भी guidance ले सकते हैं।",
+        ],
+        "precautions": [
+            "बैंक से मिला हर communication (email/letter) सुरक्षित रखें, ये complaint में काम आएगा।",
+            "Complaint बैंक के पास दर्ज होने के बाद ही RBI Ombudsman के पास जाना valid माना जाता है।",
+        ],
+    },
+    "aadhaar": {
+        "title": "Lock / Unlock Biometrics",
+        "badge": "misuse का शक हो तो तुरंत lock करें",
+        "steps": [
+            "अगर Aadhaar biometric misuse का शक है (जैसे अनजान transaction/authentication), myAadhaar/UIDAI पोर्टल पर जाकर biometrics तुरंत lock करें।",
+            "ज़रूरत पड़ने पर (जैसे बैंक/सरकारी काम में biometric verification चाहिए) उसी पोर्टल से temporarily unlock करें और काम होने के बाद दोबारा lock कर दें।",
+            "UIDAI हेल्पलाइन 1947 पर कॉल करके भी सहायता ले सकते हैं।",
+        ],
+        "precautions": [
+            "Aadhaar नंबर या OTP किसी अनजान व्यक्ति/app से शेयर न करें।",
+            "Biometric लॉक होने से पहचान चोरी और fake authentication का खतरा काफी कम हो जाता है — इसे डिफ़ॉल्ट रूप से lock रखना बेहतर आदत है।",
+        ],
+    },
+    "whatsapp": {
+        "title": "WhatsApp India Grievance",
+        "badge": "Account hack/misuse होते ही तुरंत करें",
+        "steps": [
+            "अगर account किसी और के पास चला गया है, WhatsApp में 'Forgot code' के ज़रिए अपने नंबर पर दोबारा SMS verification try करें — इससे अक्सर account वापस मिल जाता है।",
+            "Two-step verification (PIN) enable करें ताकि दोबारा हाईजैक न हो सके।",
+            "जिन contacts को fraud messages गए हैं, उन्हें तुरंत सूचित करें कि account compromised था।",
+            "अगर खुद से access वापस नहीं मिल रहा, WhatsApp India Grievance Channel पर formal complaint file करें।",
+        ],
+        "precautions": [
+            "किसी को भी अपना 6-digit SMS verification code शेयर न करें, चाहे वो खुद को 'WhatsApp support' बताए।",
+            "Two-step verification हमेशा on रखें — ये सबसे बड़ी सुरक्षा है।",
+            "Unknown group invites और forwarded links पर click करने से बचें।",
+        ],
+    },
+    "instagram": {
+        "title": "Instagram / Threads Impersonation",
+        "badge": "जितनी जल्दी हो report करें",
+        "steps": [
+            "Fake/impersonating profile का link और username नोट करें, screenshot लें।",
+            "Instagram Help Center के impersonation report form में अपनी असली ID proof के साथ complaint file करें।",
+            "अपने असली account पर एक post/story डालकर followers को fake account के बारे में सतर्क करें।",
+            "अगर वो account पैसे मांग रहा है, तो उससे जुड़े मामले में National Cyber Crime Reporting Portal पर भी complaint करें।",
+        ],
+        "precautions": [
+            "Fake account को खुद block/argue करने से बचें, सीधे report करना ज़्यादा असरदार है।",
+            "अपने असली account पर two-factor authentication ज़रूर enable करें।",
+        ],
+    },
+    "facebook": {
+        "title": "Facebook Impostor / Other Issue",
+        "badge": "जितनी जल्दी हो report करें",
+        "steps": [
+            "Fake profile की link/screenshot सुरक्षित रखें।",
+            "Facebook के impostor account report form से complaint file करें।",
+            "अपने friends/family को fake profile के बारे में सतर्क करें, खासकर अगर वो पैसे मांग रहा हो।",
+            "Financial fraud जुड़ा हो तो National Cyber Crime Reporting Portal पर भी complaint दर्ज करें।",
+        ],
+        "precautions": [
+            "किसी अनजान/duplicate profile से आए friend request को accept न करें।",
+            "अपनी privacy settings check करें कि profile photo/friend list पूरी तरह public तो नहीं है।",
+        ],
+    },
+}
 
 # --- 3. Awareness Booklet Content (Hindi & English) ---
 AWARENESS_SCAMS = {
@@ -1086,14 +1440,28 @@ st.divider()
 PORTAL_IMG_DIR = os.path.join(BASE_DIR, "portal_images")
 
 @st.dialog("📋 Step Guide", width="large")
-def show_step_guide(title, guide_file, url):
-    """Pop-up window showing the step-by-step guide picture for one portal."""
-    st.markdown(f"### {title}")
-    guide_path = os.path.join(PORTAL_IMG_DIR, guide_file)
-    if os.path.exists(guide_path):
-        st.image(guide_path, width="stretch")
-    else:
-        st.info("Guide image not found. Please upload it to the portal_images folder.")
+def show_step_guide(title, guide_id, url):
+    """Pop-up window with the written step-by-step guide for one portal."""
+    g = STEP_GUIDES.get(guide_id)
+    if not g:
+        st.info("Step guide not available.")
+        return
+    html = f'<div class="sg-head"><span class="sg-title">{g["title"]}</span>'
+    if g.get("badge"):
+        html += f'<span class="sg-badge">⏱ {g["badge"]}</span>'
+    html += "</div>"
+    if g.get("intro"):
+        html += f'<div class="sg-note">{g["intro"]}</div>'
+    html += '<div class="sg-bar">क्या करें — Step by Step</div><ol class="sg-steps">'
+    html += "".join(f"<li>{s}</li>" for s in g["steps"])
+    html += "</ol>"
+    if g.get("precautions"):
+        html += '<div class="sg-bar">ज़रूरी सावधानियाँ</div><ul class="sg-warn">'
+        html += "".join(f"<li>{w}</li>" for w in g["precautions"])
+        html += "</ul>"
+    if g.get("footer"):
+        html += f'<div class="sg-note">{g["footer"]}</div>'
+    st.markdown(html, unsafe_allow_html=True)
     st.link_button(ui["open_portal"], url, width="stretch", type="primary")
 
 def ask_bot(user_text, prefix_markdown="", show_text=None):
@@ -1247,7 +1615,7 @@ elif st.session_state.active_section == "portals":
     with st.container(key="portals_section"):
         for g_idx, group in enumerate(PORTAL_GROUPS):
             g_title = group["title_hi"] if lang == "hi" else group["title"]
-            with st.expander(f"●  {g_title}  —  {len(group['portals'])} {ui['portals_word']}"):
+            with st.container(key=f"pgroup_{g_idx}"), st.expander(f"●  {g_title}  —  {len(group['portals'])} {ui['portals_word']}"):
                 cols = st.columns(2)
                 for p_idx, (title, source, desc_en, desc_hi, url, logo, guide) in enumerate(group["portals"]):
                     with cols[p_idx % 2].container(key=f"pcard_{g_idx}_{p_idx}"):
