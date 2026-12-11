@@ -583,22 +583,22 @@ PORTAL_GROUPS = [
         "title": "Government & Identity",
         "title_hi": "सरकारी एवं पहचान संबंधी पोर्टल",
         "portals": [
-            ("File an Appeal With GAC", "Grievance Appellate Committee • MeitY",
+            ("File an Appeal With GAC", "Grievance Appellate Committee",
              "Appeal against a social media / online platform when your grievance is not resolved properly.",
              "सोशल मीडिया/ऑनलाइन प्लेटफॉर्म पर शिकायत का सही समाधान न मिलने पर अपील करें।",
-             "https://gac.gov.in/home/", "🏛️", "gac"),
-            ("Consumer Help Line", "National Consumer Helpline • 1915",
+             "https://gac.gov.in/home/", "logo_gac.png", "gac"),
+            ("Consumer Help Line", "Consumer Helpline 1915",
              "Register and track consumer complaints online, by toll-free 1915 or WhatsApp.",
              "उपभोक्ता शिकायत ऑनलाइन, टोल-फ्री 1915 या WhatsApp पर दर्ज करें और स्थिति देखें।",
-             "https://consumerhelpline.gov.in/public/", "🛒", "consumer"),
+             "https://consumerhelpline.gov.in/public/", "logo_consumer.png", "consumer"),
             ("RBI Complaints / Grievance Redressal (14448)", "Reserve Bank of India",
              "Escalate a complaint to the RBI Ombudsman if your bank does not resolve it in 30 days.",
              "बैंक 30 दिन में शिकायत का समाधान न करे तो RBI लोकपाल (Ombudsman) के पास शिकायत करें।",
-             "https://rbi.org.in/Scripts/Complaints.aspx", "🏦", "rbi"),
-            ("Lock / Unlock Aadhaar Biometrics", "UIDAI • myAadhaar",
+             "https://rbi.org.in/Scripts/Complaints.aspx", "logo_rbi.png", "rbi"),
+            ("Lock / Unlock Biometrics", "UIDAI / myAadhaar",
              "Lock your Aadhaar biometrics to prevent misuse, and unlock them only when needed.",
              "आधार बायोमेट्रिक का दुरुपयोग रोकने के लिए उसे लॉक करें, ज़रूरत पड़ने पर ही अनलॉक करें।",
-             "https://myaadhaarbeta.uidai.gov.in/lock-unlock-biometrics/en", "🪪", "aadhaar"),
+             "https://myaadhaarbeta.uidai.gov.in/lock-unlock-biometrics/en", "logo_aadhaar.png", "aadhaar"),
         ],
     },
     {
@@ -1054,7 +1054,7 @@ CONTENT = {
         "sec_services": "⚡ 2. त्वरित सेवाएं",
         "sec_awareness": "📚 3. साइबर जागरूकता",
         "sec_portals": "🏛️ सभी महत्वपूर्ण सरकारी एवं सोशल मीडिया पोर्टल",
-        "portals_title": "सभी महत्वपूर्ण पोर्टल",
+        "portals_title": "सभी महत्वपूर्ण सरकारी एवं सोशल मीडिया पोर्टल",
         "portals_sub": "साइबर सुरक्षा, डिजिटल जांच और ऑनलाइन शिकायत निवारण के लिए महत्वपूर्ण आधिकारिक पोर्टल",
         "portals_count": "पोर्टल उपलब्ध",
         "portals_note": "⚠️ संवेदनशील जानकारी डालने से पहले हमेशा जांच लें कि आप आधिकारिक वेबसाइट पर ही हैं।",
@@ -1183,7 +1183,7 @@ CONTENT = {
         "sec_services": "⚡ 2. Quick Services",
         "sec_awareness": "📚 3. Awareness Section",
         "sec_portals": "🏛️ All Important Government & Social Media Portals",
-        "portals_title": "All Important Portals",
+        "portals_title": "All Important Government & Social Media Portals",
         "portals_sub": "Important official portals for cyber safety, digital investigation and online grievance redressal",
         "portals_count": "portals available",
         "portals_note": "⚠️ Always verify that you are using the official website before submitting sensitive information.",
@@ -1627,7 +1627,7 @@ elif st.session_state.active_section == "portals":
                         c_logo, c_text = st.columns([1, 4], vertical_alignment="center")
                         logo_path = os.path.join(PORTAL_IMG_DIR, logo)
                         if logo.endswith(".png") and os.path.exists(logo_path):
-                            c_logo.image(logo_path, width=48)
+                            c_logo.image(logo_path, width=60)
                         else:
                             c_logo.markdown(f'<div class="pcard-emoji">{logo if not logo.endswith(".png") else "🌐"}</div>', unsafe_allow_html=True)
                         c_text.markdown(
