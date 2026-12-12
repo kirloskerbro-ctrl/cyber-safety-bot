@@ -17,6 +17,9 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Max call-back requests one visitor can send in one session (stops spam to the officer's inbox)
 MAX_CALLBACKS_PER_SESSION = 3
 
+# Max AI questions one visitor can ask in one session (protects the Gemini quota from misuse)
+MAX_AI_QUESTIONS_PER_SESSION = 25
+
 # "Varanasi Commissionerate Cyber Contacts" box in Quick Services (False = hidden, True = shown)
 SHOW_VARANASI_CONTACTS = False
 
@@ -71,7 +74,7 @@ def apply_custom_styling():
     st.markdown(
         f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
         .stApp {{
             background-color: #f8f9fc;
         }}
@@ -254,98 +257,102 @@ def apply_custom_styling():
             background: linear-gradient(135deg, #1E1B4B, #3730A3 50%, #155E75) !important;
         }}
 
-        /* ===== ALL IMPORTANT PORTALS SECTION (Kokila font, bigger text, light colours) ===== */
-        /* Kokila for all text — but NOT for Streamlit's icons (they need their own icon font) */
-        .portals-head, .portals-head *, .portals-note,
-        .st-key-portals_section *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded),
-        div[role="dialog"] *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {{
-            font-family: 'Kokila', 'Noto Sans Devanagari', 'Source Sans Pro', sans-serif !important;
+        /* ===== ALL IMPORTANT PORTALS SECTION — redesigned ===== */
+        /* Hero banner */
+        .px-hero {{
+            background: linear-gradient(120deg, #0B1F4D 0%, #3730A3 45%, #0E7490 100%);
+            border-radius: 18px; padding: 22px 24px 18px 24px; color: #FFFFFF;
+            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.35); margin-bottom: 12px;
+            position: relative; overflow: hidden;
         }}
-        .st-key-portals_section [data-testid="stIconMaterial"],
-        div[role="dialog"] [data-testid="stIconMaterial"] {{
-            font-family: 'Material Symbols Rounded' !important; font-size: 22px !important;
+        .px-hero::after {{
+            content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px;
+            background: radial-gradient(circle, rgba(250,204,21,0.35), rgba(250,204,21,0) 70%);
         }}
-        .portals-head {{
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: linear-gradient(135deg, #FEF9C3, #FFFFFF); border: 2px solid #FDE68A; border-radius: 14px;
-            padding: 16px 20px; margin-bottom: 10px; flex-wrap: wrap;
+        .px-title {{ font-size: 26px; font-weight: 800; line-height: 1.25; }}
+        .px-sub {{ font-size: 15px; opacity: 0.92; margin-top: 4px; }}
+        .px-stats {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }}
+        .px-stat {{
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.30);
+            border-radius: 12px; padding: 6px 14px; font-size: 14px; backdrop-filter: blur(4px);
         }}
-        .portals-title {{ font-size: 34px; font-weight: 800; color: #0B1F33; }}
-        .portals-sub {{ font-size: 20px; color: #475569; }}
-        .portals-count {{
-            border: 2px solid #A7F3D0; border-radius: 12px; padding: 8px 14px;
-            font-size: 19px; color: #334155; background: #ECFDF5; white-space: nowrap;
+        .px-stat b {{ font-size: 20px; color: #FDE047; margin-right: 4px; }}
+        /* Emergency + verify strips */
+        .px-strips {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }}
+        @media (max-width: 640px) {{ .px-strips {{ grid-template-columns: 1fr; }} }}
+        .px-sos {{
+            background: linear-gradient(120deg, #DC2626, #F97316); color: #FFFFFF; border-radius: 14px;
+            padding: 12px 16px; font-size: 15px; font-weight: 600; box-shadow: 0 6px 14px rgba(220,38,38,0.25);
         }}
-        .portals-count b {{ color: #0F766E; font-size: 23px; }}
-        .portals-note {{
-            background: #FEF2F2; color: #B91C1C; border-left: 5px solid #F87171;
-            border-radius: 8px; padding: 10px 14px; font-size: 20px; margin-bottom: 14px;
+        .px-sos b {{ font-size: 19px; }}
+        .px-verify {{
+            background: #FFFBEB; color: #78350F; border: 2px dashed #F59E0B; border-radius: 14px;
+            padding: 12px 16px; font-size: 14.5px; font-weight: 500;
         }}
-        /* Group bars — each group its own light colour */
-        .st-key-portals_section div[data-testid="stExpander"] {{
-            border-radius: 12px !important; overflow: hidden; margin-bottom: 10px;
+        /* Search box */
+        .st-key-portal_search input {{
+            border-radius: 30px !important; border: 2px solid #C7D2FE !important;
+            padding: 12px 18px !important; font-size: 16px !important; background: #FFFFFF !important;
         }}
-        .st-key-portals_section div[data-testid="stExpander"] summary {{ padding: 14px 16px !important; }}
-        .st-key-portals_section div[data-testid="stExpander"] summary p {{
-            font-weight: 800 !important; font-size: 24px !important;
+        .st-key-portal_search input:focus {{ border-color: #6366F1 !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.18) !important; }}
+        .px-result {{ font-size: 15px; color: #334155; margin: 4px 0 10px 4px; }}
+        /* Category tabs as coloured pills */
+        .st-key-portals_section div[data-baseweb="tab-list"] {{ gap: 8px; flex-wrap: wrap; border-bottom: none !important; }}
+        .st-key-portals_section div[data-baseweb="tab-highlight"],
+        .st-key-portals_section div[data-baseweb="tab-border"] {{ display: none !important; }}
+        .st-key-portals_section button[data-baseweb="tab"] {{
+            border-radius: 30px !important; padding: 8px 16px !important; background: #FFFFFF !important;
+            border: 2px solid #E2E8F0 !important; height: auto !important; margin: 0 !important;
         }}
-        .st-key-portals_section div[data-testid="stExpander"] summary:hover {{ filter: brightness(0.96); }}
-        .st-key-pgroup_0 div[data-testid="stExpander"] {{ border: 2px solid #93C5FD !important; background: #EFF6FF !important; }}
-        .st-key-pgroup_0 div[data-testid="stExpander"] summary {{ background: #DBEAFE !important; }}
-        .st-key-pgroup_0 div[data-testid="stExpander"] summary,
-        .st-key-pgroup_0 div[data-testid="stExpander"] summary * {{ color: #1E3A8A !important; fill: #1E3A8A !important; }}
-        .st-key-pgroup_1 div[data-testid="stExpander"] {{ border: 2px solid #FDBA74 !important; background: #FFF7ED !important; }}
-        .st-key-pgroup_1 div[data-testid="stExpander"] summary {{ background: #FFEDD5 !important; }}
-        .st-key-pgroup_1 div[data-testid="stExpander"] summary,
-        .st-key-pgroup_1 div[data-testid="stExpander"] summary * {{ color: #9A3412 !important; fill: #9A3412 !important; }}
-        .st-key-pgroup_2 div[data-testid="stExpander"] {{ border: 2px solid #F9A8D4 !important; background: #FDF2F8 !important; }}
-        .st-key-pgroup_2 div[data-testid="stExpander"] summary {{ background: #FCE7F3 !important; }}
-        .st-key-pgroup_2 div[data-testid="stExpander"] summary,
-        .st-key-pgroup_2 div[data-testid="stExpander"] summary * {{ color: #9D174D !important; fill: #9D174D !important; }}
-        .st-key-pgroup_3 div[data-testid="stExpander"] {{ border: 2px solid #86EFAC !important; background: #F0FDF4 !important; }}
-        .st-key-pgroup_3 div[data-testid="stExpander"] summary {{ background: #DCFCE7 !important; }}
-        .st-key-pgroup_3 div[data-testid="stExpander"] summary,
-        .st-key-pgroup_3 div[data-testid="stExpander"] summary * {{ color: #166534 !important; fill: #166534 !important; }}
-        .st-key-pgroup_4 div[data-testid="stExpander"] {{ border: 2px solid #C4B5FD !important; background: #F5F3FF !important; }}
-        .st-key-pgroup_4 div[data-testid="stExpander"] summary {{ background: #EDE9FE !important; }}
-        .st-key-pgroup_4 div[data-testid="stExpander"] summary,
-        .st-key-pgroup_4 div[data-testid="stExpander"] summary * {{ color: #5B21B6 !important; fill: #5B21B6 !important; }}
-        /* Portal cards — white with soft colour edge */
+        .st-key-portals_section button[data-baseweb="tab"] p {{ font-size: 15px !important; font-weight: 700 !important; color: #334155 !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:nth-child(1)[aria-selected="true"] {{ background: linear-gradient(120deg,#4F46E5,#7C3AED) !important; border-color: #4F46E5 !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:nth-child(2)[aria-selected="true"] {{ background: linear-gradient(120deg,#EA580C,#F59E0B) !important; border-color: #EA580C !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:nth-child(3)[aria-selected="true"] {{ background: linear-gradient(120deg,#E11D48,#DB2777) !important; border-color: #E11D48 !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:nth-child(4)[aria-selected="true"] {{ background: linear-gradient(120deg,#047857,#10B981) !important; border-color: #047857 !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:nth-child(5)[aria-selected="true"] {{ background: linear-gradient(120deg,#0369A1,#06B6D4) !important; border-color: #0369A1 !important; }}
+        .st-key-portals_section button[data-baseweb="tab"][aria-selected="true"] p {{ color: #FFFFFF !important; }}
+        .st-key-portals_section button[data-baseweb="tab"]:hover {{ transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,0.12); }}
+        /* Category colour variables for cards */
+        [class*="st-key-pcard_0_"] {{ --c1: #4F46E5; --c2: #7C3AED; --soft: #EEF2FF; --ink: #3730A3; }}
+        [class*="st-key-pcard_1_"] {{ --c1: #EA580C; --c2: #F59E0B; --soft: #FFF7ED; --ink: #9A3412; }}
+        [class*="st-key-pcard_2_"] {{ --c1: #E11D48; --c2: #DB2777; --soft: #FFF1F2; --ink: #9F1239; }}
+        [class*="st-key-pcard_3_"] {{ --c1: #047857; --c2: #10B981; --soft: #ECFDF5; --ink: #065F46; }}
+        [class*="st-key-pcard_4_"] {{ --c1: #0369A1; --c2: #06B6D4; --soft: #ECFEFF; --ink: #075985; }}
+        /* Portal card */
         [class*="st-key-pcard_"] {{
-            background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important; border-top: 4px solid #5EEAD4 !important;
-            border-radius: 12px !important; padding: 12px !important; margin-bottom: 6px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            background: #FFFFFF !important; border-radius: 16px !important; padding: 14px 14px 12px 14px !important;
+            border: 1px solid #E5E7EB !important; border-left: 6px solid var(--c1) !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07); margin-bottom: 8px; transition: all 0.2s ease;
         }}
-        [class*="st-key-pcard_"] img {{ border-radius: 8px; background: #FFFFFF; }}
-        .pcard-logo {{
-            width: 60px; height: 60px; object-fit: contain; border-radius: 12px;
-            border: 1px solid #E2E8F0; background: #FFFFFF; padding: 3px; display: block; margin: auto;
+        [class*="st-key-pcard_"]:hover {{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.13); }}
+        .pc-top {{ display: flex; gap: 12px; align-items: center; }}
+        .pc-logo {{
+            width: 58px; height: 58px; min-width: 58px; object-fit: contain; border-radius: 14px; padding: 4px;
+            background: #FFFFFF; border: 2px solid var(--soft); box-shadow: 0 2px 6px rgba(15,23,42,0.08);
         }}
-        .pcard-emoji {{ font-size: 36px; text-align: center; }}
-        .pcard-title {{ font-weight: 800; font-size: 22px; color: #0B1F33; line-height: 1.25; }}
-        .pcard-source {{ font-size: 17px; color: #64748B; font-weight: 700; }}
-        .pcard-desc {{ font-size: 20px; color: #334155; margin: 4px 0 8px 0; min-height: 44px; line-height: 1.35; }}
-        /* "Open Portal" — light sky blue */
+        .pc-title {{ font-size: 17px; font-weight: 700; color: #0F172A; line-height: 1.3; }}
+        .pc-src {{
+            display: inline-block; margin-top: 4px; background: var(--soft); color: var(--ink);
+            font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+        }}
+        .pc-desc {{ font-size: 14.5px; color: #475569; margin: 10px 0 8px 0; line-height: 1.5; min-height: 44px; }}
+        .pc-meta {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }}
+        .pc-domain {{ font-size: 12.5px; color: #166534; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 2px 8px; font-weight: 600; }}
+        .pc-hasguide {{ font-size: 12.5px; color: var(--ink); background: var(--soft); border-radius: 8px; padding: 2px 8px; font-weight: 600; }}
+        /* Card buttons: Open Portal = solid category colour, Step Guide = outline */
         [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] {{
-            background: #E0F2FE !important; color: #075985 !important;
-            border: 2px solid #7DD3FC !important; box-shadow: none !important;
-            font-size: 20px !important; padding: 8px 10px !important;
+            background: linear-gradient(120deg, var(--c1), var(--c2)) !important; border: none !important;
+            border-radius: 10px !important; box-shadow: 0 3px 8px rgba(15,23,42,0.15) !important; padding: 8px 10px !important;
         }}
-        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] *:not([data-testid="stIconMaterial"]) {{ color: #075985 !important; font-size: 20px !important; font-weight: 800 !important; }}
-        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover {{
-            background: #BAE6FD !important; border-color: #38BDF8 !important;
-        }}
-        /* "Step Guide" — light rose */
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"] *:not([data-testid="stIconMaterial"]) {{ color: #FFFFFF !important; font-weight: 700 !important; font-size: 15px !important; }}
+        [class*="st-key-pcard_"] a[data-testid^="stBaseLinkButton"]:hover {{ filter: brightness(1.08); transform: translateY(-1px); }}
         [class*="st-key-pcard_"] div.stButton > button[kind="primary"] {{
-            background: #FFE4E6 !important; color: #9F1239 !important;
-            border: 2px solid #FDA4AF !important; box-shadow: none !important;
-            font-size: 20px !important; padding: 8px 10px !important;
+            background: #FFFFFF !important; border: 2px solid var(--c1) !important; border-radius: 10px !important;
+            box-shadow: none !important; padding: 8px 10px !important;
         }}
-        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] *:not([data-testid="stIconMaterial"]) {{ color: #9F1239 !important; font-size: 20px !important; font-weight: 800 !important; }}
-        [class*="st-key-pcard_"] div.stButton > button[kind="primary"]:hover {{
-            background: #FECDD3 !important; border-color: #FB7185 !important;
-        }}
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"] *:not([data-testid="stIconMaterial"]) {{ color: var(--ink) !important; font-weight: 700 !important; font-size: 15px !important; }}
+        [class*="st-key-pcard_"] div.stButton > button[kind="primary"]:hover {{ background: var(--soft) !important; }}
+        .px-empty {{ text-align: center; padding: 26px; background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 14px; color: #475569; font-size: 15px; }}
 
         /* ===== STEP GUIDE POP-UP (bigger Kokila text) ===== */
         .sg-head {{
@@ -1085,6 +1092,15 @@ CONTENT = {
         "portals_count": "पोर्टल उपलब्ध",
         "portals_note": "⚠️ संवेदनशील जानकारी डालने से पहले हमेशा जांच लें कि आप आधिकारिक वेबसाइट पर ही हैं।",
         "portals_word": "पोर्टल",
+        "px_stat_portals": "पोर्टल",
+        "px_stat_guides": "स्टेप गाइड",
+        "px_stat_cats": "श्रेणियाँ",
+        "px_sos": "💸 पैसे कटे हैं? <b>तुरंत 1930</b> पर कॉल करें — पहले 1-2 घंटे (गोल्डन ऑवर) सबसे ज़रूरी हैं।",
+        "px_verify": "🔒 पोर्टल खोलने के बाद एड्रेस बार में नीचे दिया गया <b>आधिकारिक डोमेन</b> ज़रूर मिलाएं। OTP/PIN किसी को न बताएं।",
+        "px_search": "🔍 पोर्टल खोजें — जैसे: UPI, मोबाइल चोरी, Instagram, आधार...",
+        "px_found": "खोज परिणाम",
+        "px_none": "कोई पोर्टल नहीं मिला। कोई दूसरा शब्द लिखें, या नीचे चैट में अपनी समस्या लिखें।",
+        "px_hasguide": "📋 स्टेप गाइड उपलब्ध",
         "open_portal": "↗ पोर्टल खोलें",
         "step_guide": "📋 स्टेप गाइड",
         "btn_status": "📋 शिकायत स्थिति जांचें",
@@ -1101,6 +1117,7 @@ CONTENT = {
         "callback_limit": "⚠️ आप पहले ही कई अनुरोध भेज चुके हैं। हमारी टीम आपसे संपर्क करेगी। जल्दी सहायता के लिए साइबर क्राइम सेल को **7839856954** पर कॉल करें।",
         "bot_error": "⚠️ माफ़ कीजिए, अभी मैं जवाब नहीं दे पा रहा हूँ। कृपया थोड़ी देर बाद पुनः प्रयास करें।\n\n**पैसे कटे हैं तो इंतज़ार न करें — तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "thinking": "आत्रेय जवाब तैयार कर रहा है...",
+        "ai_limit": "⚠️ आपने इस सत्र में अधिकतम प्रश्न पूछ लिए हैं। कृपया पेज को रिफ्रेश करके दोबारा पूछें। **पैसे कटे हैं तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "back_idle_btn": "⬅️ दूसरी समस्या चुनें (श्रेणियों पर वापस जाएं)",
         "grm_btn": "🏦 अन्य राज्य पुलिस द्वारा खाता फ्रीज़ (GRM सूचना)",
         "mrm_btn": "💸 मनी रिस्टोरेशन मॉड्यूल (MRM) — रिफंड अपडेट",
@@ -1214,6 +1231,15 @@ CONTENT = {
         "portals_count": "portals available",
         "portals_note": "⚠️ Always verify that you are using the official website before submitting sensitive information.",
         "portals_word": "portals",
+        "px_stat_portals": "Portals",
+        "px_stat_guides": "Step Guides",
+        "px_stat_cats": "Categories",
+        "px_sos": "💸 Lost money? <b>Call 1930 immediately</b> — the first 1-2 hours (golden hour) matter most.",
+        "px_verify": "🔒 After opening a portal, match the <b>official domain</b> shown on the card with your address bar. Never share OTP/PIN.",
+        "px_search": "🔍 Search portals — e.g. UPI, stolen mobile, Instagram, Aadhaar...",
+        "px_found": "Search results",
+        "px_none": "No portal found. Try another word, or type your problem in the chat below.",
+        "px_hasguide": "📋 Step guide available",
         "open_portal": "↗ Open Portal",
         "step_guide": "📋 Step Guide",
         "btn_status": "📋 Check Complaint Status",
@@ -1230,6 +1256,7 @@ CONTENT = {
         "callback_limit": "⚠️ You have already sent several requests. Our team will contact you. For faster help, call Cyber Crime Cell at **7839856954**.",
         "bot_error": "⚠️ Sorry, I can't answer right now. Please try again in a little while.\n\n**If you have lost money, don't wait — call 1930 immediately or report at cybercrime.gov.in.**",
         "thinking": "Aatrey is preparing an answer...",
+        "ai_limit": "⚠️ You have reached the maximum number of questions for this session. Please refresh the page to ask again. **If you have lost money, call 1930 immediately or report at cybercrime.gov.in.**",
         "back_idle_btn": "⬅️ Choose another problem (back to categories)",
         "grm_btn": "🏦 Account Freeze by Other State Police (GRM Notice)",
         "mrm_btn": "💸 Money Restoration Module (MRM) — Refund Update",
@@ -1392,11 +1419,11 @@ if st.session_state.lang is None:
         )
         c1, c2 = st.columns(2)
         with c1.container(key="lang_hi"):
-            if st.button("🇮🇳 हिंदी (Hindi)", width="stretch", type="primary"):
+            if st.button("अ  हिंदी (Hindi)", width="stretch", type="primary"):
                 start_session("hi")
                 st.rerun()
         with c2.container(key="lang_en"):
-            if st.button("🔤 English", width="stretch", type="primary"):
+            if st.button("A  English", width="stretch", type="primary"):
                 start_session("en")
                 st.rerun()
     st.stop()
@@ -1466,7 +1493,8 @@ if main_buttons.button(
     st.session_state.active_section = "portals"
     st.rerun()
 
-st.divider()
+if st.session_state.active_section:
+    st.divider()
 
 PORTAL_IMG_DIR = os.path.join(BASE_DIR, "portal_images")
 
@@ -1495,10 +1523,33 @@ def show_step_guide(title, guide_id, url):
     st.markdown(html, unsafe_allow_html=True)
     st.link_button(ui["open_portal"], url, width="stretch", type="primary")
 
+SENSITIVE_PATTERNS = [
+    # OTP / PIN / CVV / password followed by a value, e.g. "OTP is 482913", "पिन 1234"
+    (re.compile(r"(?i)((?:otp|o\.t\.p|pin|mpin|upi\s*pin|cvv|password|passcode|पासवर्ड|पिन|ओटीपी)\s*(?:is|=|:|-|है|था)?\s*)([A-Za-z0-9@#$%&*!]{3,20})"), r"\1[छुपाया गया / hidden]"),
+    # Debit/credit card numbers (13-19 digits, spaces/dashes allowed)
+    (re.compile(r"\b(?:\d[ -]?){12,18}\d\b"), "[कार्ड नंबर छुपाया गया / card number hidden]"),
+    # Aadhaar numbers: written in groups of 4 (1234 5678 9012), or 12 digits right after the word Aadhaar/आधार/UID
+    (re.compile(r"\b\d{4}[ -]\d{4}[ -]\d{4}\b"), "[आधार नंबर छुपाया गया / Aadhaar hidden]"),
+    (re.compile(r"(?i)((?:aadhaar|aadhar|adhar|uid|आधार)[^0-9]{0,15})\d{12}\b"), r"\1[आधार नंबर छुपाया गया / Aadhaar hidden]"),
+]
+
+def mask_sensitive(text):
+    """Hide OTPs, PINs, passwords, card and Aadhaar numbers so they are never stored,
+    shown again, or sent to the AI service."""
+    for pattern, replacement in SENSITIVE_PATTERNS:
+        text = pattern.sub(replacement, text)
+    return text
+
 def ask_bot(user_text, prefix_markdown="", show_text=None):
     """Send a question to Gemini. Never crashes the page: on any failure the citizen
     gets a polite message that still points to 1930 / cybercrime.gov.in."""
+    user_text = mask_sensitive(user_text)
     st.session_state.messages.append({"role": "user", "content": show_text or user_text})
+    # Abuse / cost protection: limit AI questions per visitor session
+    st.session_state.ai_questions = st.session_state.get("ai_questions", 0) + 1
+    if st.session_state.ai_questions > MAX_AI_QUESTIONS_PER_SESSION:
+        st.session_state.messages.append({"role": "assistant", "content": ui["ai_limit"]})
+        return
     bot_reply = None
     with st.spinner(ui["thinking"]):
         for attempt in range(2):
@@ -1630,44 +1681,99 @@ elif st.session_state.active_section == "awareness":
 
 # ==================== SECTION 4: ALL IMPORTANT PORTALS ====================
 elif st.session_state.active_section == "portals":
-    total = sum(len(g["portals"]) for g in PORTAL_GROUPS)
+    from urllib.parse import urlparse
+
+    # Short tab names + icons for the 5 categories (same order as PORTAL_GROUPS)
+    GROUP_TABS = [("💳", "UPI", "UPI"), ("📱", "Telecom", "टेलीकॉम"), ("🛡️", "Cyber Safety", "साइबर सुरक्षा"),
+                  ("🏛️", "Govt & Identity", "सरकारी व पहचान"), ("🌐", "Social Media", "सोशल मीडिया")]
+
+    # Font: clean Poppins for English; Kokila for Hindi (falls back to Poppins where Kokila isn't installed)
+    font_stack = "'Kokila', 'Poppins', 'Noto Sans Devanagari', sans-serif" if lang == "hi" else "'Poppins', 'Noto Sans Devanagari', sans-serif"
     st.markdown(
-        f'''<div class="portals-head">
-            <div>
-                <div class="portals-title">🏛️ {ui["portals_title"]}</div>
-                <div class="portals-sub">{ui["portals_sub"]}</div>
-            </div>
-            <div class="portals-count"><b>{total}</b> {ui["portals_count"]}</div>
-        </div>
-        <div class="portals-note">{ui["portals_note"]}</div>''',
-        unsafe_allow_html=True
+        f"""<style>
+        .px-hero, .px-hero *, .px-strips *, .px-result, .px-empty,
+        .st-key-portals_section *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded),
+        .st-key-portal_search input,
+        div[role="dialog"] *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {{
+            font-family: {font_stack} !important;
+        }}
+        </style>""",
+        unsafe_allow_html=True,
     )
 
+    total = sum(len(g["portals"]) for g in PORTAL_GROUPS)
+    guides = sum(1 for g in PORTAL_GROUPS for p in g["portals"] if p[6])
+    st.markdown(
+        f"""<div class="px-hero">
+            <div class="px-title">🏛️ {ui["portals_title"]}</div>
+            <div class="px-sub">{ui["portals_sub"]}</div>
+            <div class="px-stats">
+                <span class="px-stat"><b>{total}</b>{ui["px_stat_portals"]}</span>
+                <span class="px-stat"><b>{guides}</b>{ui["px_stat_guides"]}</span>
+                <span class="px-stat"><b>{len(PORTAL_GROUPS)}</b>{ui["px_stat_cats"]}</span>
+            </div>
+        </div>
+        <div class="px-strips">
+            <div class="px-sos">{ui["px_sos"]}</div>
+            <div class="px-verify">{ui["px_verify"]}</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+    query = st.text_input("search", placeholder=ui["px_search"], key="portal_search", label_visibility="collapsed").strip().lower()
+
+    def render_card(g_idx, p_idx, portal):
+        title, source, desc_en, desc_hi, url, logo, guide = portal
+        logo_b64 = PORTAL_LOGOS.get(logo)
+        logo_html = (f'<img class="pc-logo" src="data:image/jpeg;base64,{logo_b64}">' if logo_b64
+                     else '<div class="pc-logo" style="font-size:30px;text-align:center;line-height:48px">🌐</div>')
+        domain = urlparse(url).netloc.replace("www.", "")
+        guide_html = f'<span class="pc-hasguide">{ui["px_hasguide"]}</span>' if guide else ""
+        with st.container(key=f"pcard_{g_idx}_{p_idx}"):
+            st.markdown(
+                f"""<div class="pc-top">{logo_html}<div>
+                        <div class="pc-title">{title}</div><span class="pc-src">{source}</span>
+                    </div></div>
+                    <div class="pc-desc">{desc_hi if lang == "hi" else desc_en}</div>
+                    <div class="pc-meta"><span class="pc-domain">🔒 {domain}</span>{guide_html}</div>""",
+                unsafe_allow_html=True,
+            )
+            if guide:
+                b1, b2 = st.columns(2)
+                b1.link_button(ui["open_portal"], url, width="stretch")
+                if b2.button(ui["step_guide"], key=f"guide_{g_idx}_{p_idx}", width="stretch", type="primary"):
+                    show_step_guide(title, guide, url)
+            else:
+                st.link_button(ui["open_portal"], url, width="stretch")
+
+    def render_grid(items):
+        cols = st.columns(2)
+        for i, (g_idx, p_idx, portal) in enumerate(items):
+            with cols[i % 2]:
+                render_card(g_idx, p_idx, portal)
+
     with st.container(key="portals_section"):
-        for g_idx, group in enumerate(PORTAL_GROUPS):
-            g_title = group["title_hi"] if lang == "hi" else group["title"]
-            with st.container(key=f"pgroup_{g_idx}"), st.expander(f"●  {g_title}  —  {len(group['portals'])} {ui['portals_word']}"):
-                cols = st.columns(2)
-                for p_idx, (title, source, desc_en, desc_hi, url, logo, guide) in enumerate(group["portals"]):
-                    with cols[p_idx % 2].container(key=f"pcard_{g_idx}_{p_idx}"):
-                        c_logo, c_text = st.columns([1, 4], vertical_alignment="center")
-                        logo_b64 = PORTAL_LOGOS.get(logo)
-                        if logo_b64:
-                            c_logo.markdown(f'<img class="pcard-logo" src="data:image/jpeg;base64,{logo_b64}">', unsafe_allow_html=True)
-                        else:
-                            c_logo.markdown('<div class="pcard-emoji">🌐</div>', unsafe_allow_html=True)
-                        c_text.markdown(
-                            f'<div class="pcard-title">{title}</div><div class="pcard-source">{source}</div>',
-                            unsafe_allow_html=True
-                        )
-                        st.markdown(f'<div class="pcard-desc">{desc_hi if lang == "hi" else desc_en}</div>', unsafe_allow_html=True)
-                        if guide:
-                            b1, b2 = st.columns(2)
-                            b1.link_button(ui["open_portal"], url, width="stretch")
-                            if b2.button(ui["step_guide"], key=f"guide_{g_idx}_{p_idx}", width="stretch", type="primary"):
-                                show_step_guide(title, guide, url)
-                        else:
-                            st.link_button(ui["open_portal"], url, width="stretch")
+        if query:
+            # Search across every category (name, source, description, category)
+            matches = []
+            for g_idx, group in enumerate(PORTAL_GROUPS):
+                hay_group = f'{group["title"]} {group["title_hi"]} {GROUP_TABS[g_idx][1]}'.lower()
+                for p_idx, portal in enumerate(group["portals"]):
+                    hay = " ".join(str(x) for x in portal[:5]).lower() + " " + hay_group
+                    if all(word in hay for word in query.split()):
+                        matches.append((g_idx, p_idx, portal))
+            st.markdown(f'<div class="px-result">🔎 {ui["px_found"]}: <b>{len(matches)}</b></div>', unsafe_allow_html=True)
+            if matches:
+                render_grid(matches)
+            else:
+                st.markdown(f'<div class="px-empty">{ui["px_none"]}</div>', unsafe_allow_html=True)
+        else:
+            tab_labels = [f'{icon} {name_hi if lang == "hi" else name_en} ({len(PORTAL_GROUPS[i]["portals"])})'
+                          for i, (icon, name_en, name_hi) in enumerate(GROUP_TABS)]
+            for g_idx, tab in enumerate(st.tabs(tab_labels)):
+                with tab:
+                    group = PORTAL_GROUPS[g_idx]
+                    render_grid([(g_idx, p_idx, portal) for p_idx, portal in enumerate(group["portals"])])
 
 # --- 10. Warning Placed Below the Main Menu ---
 st.divider()
@@ -1703,7 +1809,7 @@ if prompt := st.chat_input(ui["chat_placeholder"]):
     greetings = ["hi", "hello", "hey", "hii", "नमस्ते", "नमस्कार", "menu", "मेन्यू", "help", "मदद"]
     st.session_state.active_section = "complaint"
     if clean_prompt in greetings:
-        st.session_state.messages.append({"role": "user", "content": prompt})
+        st.session_state.messages.append({"role": "user", "content": mask_sensitive(prompt)})
         st.session_state.messages.append({"role": "assistant", "content": ui["hi_reply"]})
         st.session_state.menu_step = "main"
         st.rerun()
