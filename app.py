@@ -680,6 +680,48 @@ COMPLAINT_REQUIREMENTS = {
     },
 }
 
+# --- Documents list for "Online Crime Against Women and Children" (social-media related only) ---
+COMPLAINT_REQUIREMENTS_WOMEN = {
+    "en": {
+        "title": "Keep this information ready — Online crime against women & children",
+        "mandatory_title": "Mandatory Information",
+        "mandatory": [
+            "Incident date and time.",
+            "Incident details (minimum 200 characters) without any special characters (#$@^*`\"~|!).",
+            "Name of the platform where it happened — Facebook, Instagram, WhatsApp, X, YouTube, Telegram, Snapchat, website etc.",
+            "Link (URL) of the objectionable post / photo / video / profile / group, and the username or profile ID of the account.",
+            "Screenshots of the post, profile or chat showing the username and date (not more than 10 MB each).<br><b>⚠️ If the content involves a child: do NOT download, save, forward or screenshot it — note only the link.</b>",
+            "Only for Report &amp; Track: soft copy of any National ID (Voter ID, Driving Licence, Passport, PAN Card, Aadhaar Card) in .jpeg, .jpg or .png format (not more than 5 MB). Not needed when you report anonymously.",
+        ],
+        "optional_title": "Optional / Desirable Information",
+        "optional": [
+            "Other social media handles / profile links used by the suspect.",
+            "Suspect details (if available):<br>&nbsp;&nbsp;i) Mobile No.<br>&nbsp;&nbsp;ii) Email ID<br>&nbsp;&nbsp;iii) Address<br>&nbsp;&nbsp;iv) Photograph of the suspect in .jpeg, .jpg, .png format (not more than 5 MB)<br>&nbsp;&nbsp;v) Any other document through which the suspect can be identified",
+            "Threat / blackmail messages, call logs or emails received from the suspect.",
+        ],
+        "tip": "💡 Do not pay or reply to a blackmailer. Save the evidence, then block and report the account on the platform too. If anyone is in immediate danger, call <b>112</b>.",
+    },
+    "hi": {
+        "title": "ये जानकारी तैयार रखें — महिलाओं एवं बच्चों के विरुद्ध ऑनलाइन अपराध",
+        "mandatory_title": "अनिवार्य जानकारी",
+        "mandatory": [
+            "घटना की तारीख और समय।",
+            "घटना का विवरण (कम से कम 200 अक्षर), बिना किसी विशेष चिह्न (#$@^*`\"~|!) के।",
+            "जिस प्लेटफॉर्म पर घटना हुई उसका नाम — Facebook, Instagram, WhatsApp, X, YouTube, Telegram, Snapchat, वेबसाइट आदि।",
+            "आपत्तिजनक पोस्ट / फोटो / वीडियो / प्रोफाइल / ग्रुप का लिंक (URL) और उस अकाउंट का यूज़रनेम या प्रोफाइल ID।",
+            "पोस्ट, प्रोफाइल या चैट के स्क्रीनशॉट जिनमें यूज़रनेम और तारीख दिखे (हर फाइल 10 MB से ज़्यादा नहीं)।<br><b>⚠️ अगर सामग्री किसी बच्चे से जुड़ी है: उसे डाउनलोड, सेव, फॉरवर्ड या स्क्रीनशॉट न करें — केवल लिंक नोट करें।</b>",
+            "केवल रिपोर्ट एवं ट्रैक के लिए: किसी राष्ट्रीय पहचान पत्र (वोटर ID, ड्राइविंग लाइसेंस, पासपोर्ट, PAN कार्ड, आधार कार्ड) की सॉफ्ट कॉपी — .jpeg, .jpg या .png (5 MB से ज़्यादा नहीं)। गुमनाम रिपोर्ट में इसकी ज़रूरत नहीं।",
+        ],
+        "optional_title": "वैकल्पिक / उपयोगी जानकारी",
+        "optional": [
+            "संदिग्ध द्वारा इस्तेमाल किए गए अन्य सोशल मीडिया हैंडल / प्रोफाइल लिंक।",
+            "संदिग्ध का विवरण (यदि उपलब्ध हो):<br>&nbsp;&nbsp;i) मोबाइल नंबर<br>&nbsp;&nbsp;ii) ईमेल ID<br>&nbsp;&nbsp;iii) पता<br>&nbsp;&nbsp;iv) संदिग्ध की फोटो — .jpeg, .jpg, .png (5 MB से ज़्यादा नहीं)<br>&nbsp;&nbsp;v) कोई अन्य दस्तावेज़ जिससे संदिग्ध की पहचान हो सके",
+            "संदिग्ध से मिले धमकी / ब्लैकमेल वाले मैसेज, कॉल लॉग या ईमेल।",
+        ],
+        "tip": "💡 ब्लैकमेल करने वाले को पैसे न दें और जवाब न दें। सबूत सुरक्षित रखें, फिर उस अकाउंट को प्लेटफॉर्म पर भी ब्लॉक और रिपोर्ट करें। किसी को तुरंत खतरा हो तो <b>112</b> पर कॉल करें।",
+    },
+}
+
 # --- All Important Government & Social Media Portals (same order as the Google Doc) ---
 # Each portal: (title, source, English description, Hindi description, link, logo file, step-guide id or None)
 # Logos are built in (PORTAL_LOGOS above); step-guide text is in STEP_GUIDES below.
@@ -1247,7 +1289,7 @@ CONTENT = {
         "step_guide": "📋 स्टेप गाइड",
         "btn_status": "📋 शिकायत स्थिति जांचें",
         "btn_report_suspect": "🚨 संदिग्ध की रिपोर्ट करें",
-        "btn_search_suspect": "🔎 संदिग्ध खोजें (Search)",
+        "btn_search_suspect": "🔎 संदिग्ध लग रहा है? यहाँ जांचें (Suspect Search)",
         "callback_title": "📞 समस्या ऊपर नहीं है? सीधे साइबर सेल को संदेश भेजें (कॉल बैक अनुरोध)",
         "callback_name": "आपका नाम *",
         "callback_phone": "आपका 10 अंकों का मोबाइल नंबर *",
@@ -1398,7 +1440,7 @@ CONTENT = {
         "step_guide": "📋 Step Guide",
         "btn_status": "📋 Check Complaint Status",
         "btn_report_suspect": "🚨 Report Suspect",
-        "btn_search_suspect": "🔎 Suspect Search",
+        "btn_search_suspect": "🔎 Look Suspicious? Search Here (Suspect Search)",
         "callback_title": "📞 Issue Not Listed Above? Send Your Problem to Cyber Cell (Request Call Back)",
         "callback_name": "Your Full Name *",
         "callback_phone": "Your 10-Digit Mobile Number *",
@@ -1585,11 +1627,11 @@ if st.session_state.lang is None:
         )
         c1, c2 = st.columns(2)
         with c1.container(key="lang_hi"):
-            if st.button("अ  हिंदी (Hindi)", width="stretch", type="primary"):
+            if st.button("हिंदी (Hindi)", width="stretch", type="primary"):
                 start_session("hi")
                 st.rerun()
         with c2.container(key="lang_en"):
-            if st.button("A  English", width="stretch", type="primary"):
+            if st.button("English", width="stretch", type="primary"):
                 start_session("en")
                 st.rerun()
     st.stop()
@@ -1692,9 +1734,11 @@ def show_step_guide(title, guide_id, url):
     st.link_button(ui["open_portal"], url, width="stretch", type="primary")
 
 @st.dialog("📋 Step Guide", width="large")
-def show_requirements():
-    """Pop-up: information/documents to keep ready before filing on cybercrime.gov.in."""
-    r = COMPLAINT_REQUIREMENTS["hi" if lang == "hi" else "en"]
+def show_requirements(kind="crime"):
+    """Pop-up: information/documents to keep ready before filing on cybercrime.gov.in.
+    kind="crime" -> general list (with financial details); kind="women" -> social-media list only."""
+    source = COMPLAINT_REQUIREMENTS_WOMEN if kind == "women" else COMPLAINT_REQUIREMENTS
+    r = source["hi" if lang == "hi" else "en"]
     html = f'<div class="sg-head"><span class="sg-title">📝 {r["title"]}</span></div>'
     html += f'<div class="sg-bar">❗ {r["mandatory_title"]}</div><ol class="sg-steps">'
     html += "".join(f"<li>{x}</li>" for x in r["mandatory"]) + "</ol>"
@@ -1702,7 +1746,12 @@ def show_requirements():
     html += "".join(f"<li>{x}</li>" for x in r["optional"]) + "</ol>"
     html += f'<div class="sg-note">{r["tip"]}</div>'
     st.markdown(html, unsafe_allow_html=True)
-    st.link_button(ui["nc_file_btn"], NCRP_HOME_LINK, width="stretch", type="primary")
+    if kind == "women":
+        d1, d2 = st.columns(2)
+        d1.link_button(ui["nc_anon_btn"], NCRP_ANONYMOUS_LINK, width="stretch", type="primary")
+        d2.link_button(ui["nc_track_btn"], NCRP_REPORT_TRACK_LINK, width="stretch", type="primary")
+    else:
+        st.link_button(ui["nc_file_btn"], NCRP_HOME_LINK, width="stretch", type="primary")
 
 def complaint_portal_bar(key_suffix):
     """Two buttons shown inside every complaint category: open the portal + documents guide."""
@@ -1790,7 +1839,7 @@ if st.session_state.active_section == "complaint":
             with w2.container(key="nc_track"):
                 st.link_button(ui["nc_track_btn"], NCRP_REPORT_TRACK_LINK, width="stretch")
             if st.button(ui["nc_docs_btn"], key="nc_docs_women", width="stretch"):
-                show_requirements()
+                show_requirements("women")
 
     elif st.session_state.menu_step == "main":
         st.markdown(
