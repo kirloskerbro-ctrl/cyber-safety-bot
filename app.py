@@ -300,6 +300,52 @@ def apply_custom_styling():
             line-height: 1.3 !important; text-align: center !important;
         }}
 
+        /* ===== QUICK SERVICES — two cards, Poppins font ===== */
+        .qs-hero {{
+            background: linear-gradient(120deg, #0F766E 0%, #0E7490 50%, #1D4ED8 100%); color: #FFFFFF;
+            border-radius: 18px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(14,116,144,0.30);
+        }}
+        .qs-hero-title {{ font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; font-size: 24px; font-weight: 800; }}
+        .qs-hero-sub {{ font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; font-size: 14.5px; opacity: 0.93; margin-top: 4px; }}
+        .st-key-qs_grm, .st-key-qs_mrm {{
+            background: #FFFFFF !important; border: 1px solid #E5E7EB !important; border-radius: 18px !important;
+            padding: 16px !important; box-shadow: 0 8px 22px rgba(15,23,42,0.08) !important; transition: all 0.2s ease;
+        }}
+        .st-key-qs_grm {{ border-top: 6px solid #1D4ED8 !important; --qc1: #1D4ED8; --qc2: #3B82F6; --qsoft: #EFF6FF; --qink: #1E3A8A; }}
+        .st-key-qs_mrm {{ border-top: 6px solid #15803D !important; --qc1: #15803D; --qc2: #22C55E; --qsoft: #F0FDF4; --qink: #14532D; }}
+        .st-key-qs_grm:hover, .st-key-qs_mrm:hover {{ transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,23,42,0.14) !important; }}
+        .qs-top {{ display: flex; gap: 12px; align-items: center; }}
+        .qs-icon {{
+            width: 56px; height: 56px; min-width: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 30px; background: var(--qsoft); box-shadow: inset 0 0 0 2px rgba(15,23,42,0.05);
+        }}
+        .qs-title {{ font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; font-size: 17.5px; font-weight: 700; color: #0F172A; line-height: 1.3; }}
+        .qs-tag {{
+            display: inline-block; margin-top: 4px; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 20px; background: var(--qsoft); color: var(--qink);
+        }}
+        .qs-desc {{
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; font-size: 14.5px; color: #475569;
+            line-height: 1.55; margin: 12px 0 12px 0; min-height: 66px;
+        }}
+        .st-key-qs_grm div.stButton > button, .st-key-qs_mrm a[data-testid^="stBaseLinkButton"] {{
+            background: linear-gradient(120deg, var(--qc1), var(--qc2)) !important; border: none !important;
+            border-radius: 12px !important; min-height: 50px !important; box-shadow: 0 4px 12px rgba(15,23,42,0.18) !important;
+        }}
+        .st-key-qs_grm div.stButton > button:hover, .st-key-qs_mrm a[data-testid^="stBaseLinkButton"]:hover {{ filter: brightness(1.08); transform: translateY(-1px); }}
+        .st-key-qs_grm button p, .st-key-qs_mrm a p {{
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; font-weight: 700 !important; font-size: 15.5px !important; color: #FFFFFF !important;
+        }}
+        /* GRM notice box */
+        .st-key-qs_notice {{
+            background: linear-gradient(135deg, #EFF6FF, #FFFFFF) !important; border: 2px solid #BFDBFE !important; border-left: 6px solid #1D4ED8 !important;
+            border-radius: 16px !important; padding: 16px 20px !important; margin-top: 12px; box-shadow: 0 6px 16px rgba(29,78,216,0.10) !important;
+        }}
+        .st-key-qs_notice, .st-key-qs_notice * {{ font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; }}
+        .st-key-qs_notice h3 {{ font-size: 19px !important; color: #1E3A8A !important; font-weight: 800 !important; }}
+        .st-key-qs_notice p, .st-key-qs_notice li {{ font-size: 15px !important; color: #1F2937 !important; line-height: 1.65 !important; }}
+        .st-key-qs_notice em {{ color: #475569 !important; }}
+
         /* ===== FILE A COMPLAINT — two option cards (like cybercrime.gov.in) ===== */
         .st-key-nccard_crime, .st-key-nccard_women {{
             background: #FFFFFF !important; border: 1px solid #E5E7EB !important; border-radius: 18px !important;
@@ -652,6 +698,12 @@ def make_reply_safe(text):
     text = _BARE_DOMAIN_RE.sub(url_sub, text)
     text = _PHONE_RE.sub(phone_sub, text)
     return text
+
+def unclickable_links(text):
+    """Show links typed by a citizen as plain text (not clickable), so a phishing link pasted
+    into the chat can never be clicked from the police bot's page."""
+    combined = re.compile(_URL_RE.pattern + "|" + _BARE_DOMAIN_RE.pattern.replace("(?i)", ""), re.IGNORECASE)
+    return combined.sub(lambda m: "`" + m.group(0).replace("`", "") + "`", text)
 
 def defang_for_email(text):
     """Make links in citizen-typed text non-clickable before emailing them to an officer."""
@@ -1430,6 +1482,16 @@ CONTENT = {
         "ai_limit": "⚠️ आपने इस सत्र में अधिकतम प्रश्न पूछ लिए हैं। कृपया पेज को रिफ्रेश करके दोबारा पूछें। **पैसे कटे हैं तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "back_idle_btn": "⬅️ दूसरी समस्या चुनें (श्रेणियों पर वापस जाएं)",
         "grm_btn": "🏦 अन्य राज्य पुलिस द्वारा खाता फ्रीज़ (GRM सूचना)",
+        "qs_head": "⚡ त्वरित सेवाएं",
+        "qs_sub": "खाता फ्रीज़ होने या ठगी की राशि वापस पाने से जुड़ी ज़रूरी सेवाएं — एक क्लिक में।",
+        "qs_grm_title": "अन्य राज्य पुलिस द्वारा खाता फ्रीज़",
+        "qs_grm_tag": "GRM सूचना",
+        "qs_grm_desc": "किसी दूसरे राज्य/ज़िले की पुलिस ने आपका बैंक खाता फ्रीज़ (Lien) किया है? जानें आपको क्या करना है।",
+        "qs_grm_show": "📄 क्या करें — देखें",
+        "qs_grm_hide": "✖ बंद करें",
+        "qs_mrm_title": "मनी रिस्टोरेशन मॉड्यूल (MRM)",
+        "qs_mrm_tag": "रिफंड अपडेट",
+        "qs_mrm_open": "↗ MRM पोर्टल खोलें",
         "mrm_btn": "💸 मनी रिस्टोरेशन मॉड्यूल (MRM) — रिफंड अपडेट",
         "mrm_caption": "अपना 14 अंकों का NCRP Acknowledgement No. डालकर फ्रीज़ राशि की वापसी (Refund) का अनुरोध/अपडेट देखें।",
         "sanchar_btn": "📱 संचार साथी पोर्टल (गुम मोबाइल ब्लॉक / सिम जांच)",
@@ -1582,6 +1644,16 @@ CONTENT = {
         "ai_limit": "⚠️ You have reached the maximum number of questions for this session. Please refresh the page to ask again. **If you have lost money, call 1930 immediately or report at cybercrime.gov.in.**",
         "back_idle_btn": "⬅️ Choose another problem (back to categories)",
         "grm_btn": "🏦 Account Freeze by Other State Police (GRM Notice)",
+        "qs_head": "⚡ Quick Services",
+        "qs_sub": "Important services for frozen bank accounts and getting your defrauded money back — in one click.",
+        "qs_grm_title": "Account Freeze by Other State Police",
+        "qs_grm_tag": "GRM Notice",
+        "qs_grm_desc": "Has police of another state or district frozen (lien) your bank account? Find out exactly what you need to do.",
+        "qs_grm_show": "📄 What to do — View",
+        "qs_grm_hide": "✖ Close",
+        "qs_mrm_title": "Money Restoration Module (MRM)",
+        "qs_mrm_tag": "Refund Update",
+        "qs_mrm_open": "↗ Open MRM Portal",
         "mrm_btn": "💸 Money Restoration Module (MRM) — Refund Update",
         "mrm_caption": "Search with your 14-digit NCRP Acknowledgement No. to raise or check your frozen money refund request.",
         "sanchar_btn": "📱 Sanchar Saathi Portal (Block Lost Mobile / Check SIMs)",
@@ -2049,7 +2121,8 @@ if st.session_state.active_section == "complaint":
         st.divider()
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
+                # Citizen's own text: links shown as plain, non-clickable text
+                st.markdown(unclickable_links(msg["content"]) if msg["role"] == "user" else msg["content"])
 
     # After an answer, let the citizen go back to the categories (earlier they were stuck)
     if st.session_state.menu_step == "idle":
@@ -2061,17 +2134,37 @@ if st.session_state.active_section == "complaint":
 
 # ==================== SECTION 2: QUICK SERVICES ====================
 elif st.session_state.active_section == "services":
-    with st.container(border=True):
-        if st.button(ui["grm_btn"], width="stretch"):
+    st.markdown(
+        f'''<div class="qs-hero"><div class="qs-hero-title">{ui["qs_head"]}</div>
+        <div class="qs-hero-sub">{ui["qs_sub"]}</div></div>''',
+        unsafe_allow_html=True,
+    )
+    q1, q2 = st.columns(2)
+    with q1.container(key="qs_grm"):
+        st.markdown(
+            f'''<div class="qs-top"><div class="qs-icon">🏦</div><div>
+            <div class="qs-title">{ui["qs_grm_title"]}</div><span class="qs-tag">{ui["qs_grm_tag"]}</span></div></div>
+            <div class="qs-desc">{ui["qs_grm_desc"]}</div>''',
+            unsafe_allow_html=True,
+        )
+        label = ui["qs_grm_hide"] if st.session_state.show_grm else ui["qs_grm_show"]
+        if st.button(label, key="qs_grm_btn", width="stretch"):
             st.session_state.show_grm = not st.session_state.show_grm
+            st.rerun()
+    with q2.container(key="qs_mrm"):
+        st.markdown(
+            f'''<div class="qs-top"><div class="qs-icon">💸</div><div>
+            <div class="qs-title">{ui["qs_mrm_title"]}</div><span class="qs-tag">{ui["qs_mrm_tag"]}</span></div></div>
+            <div class="qs-desc">{ui["mrm_caption"]}</div>''',
+            unsafe_allow_html=True,
+        )
+        st.link_button(ui["qs_mrm_open"], MRM_LINK, width="stretch")
 
-        if st.session_state.show_grm:
-            st.info(ui["grm_notice"])
+    if st.session_state.show_grm:
+        with st.container(key="qs_notice"):
+            st.markdown(ui["grm_notice"])
 
-        st.divider()
-        st.link_button(ui["mrm_btn"], MRM_LINK, width="stretch", type="primary")
-        st.caption(ui["mrm_caption"])
-
+    with st.container():
         # Sanchar Saathi + National Cyber Crime Portal buttons — hidden for now.
         # Set SHOW_PORTAL_BUTTONS = True at the top to show them again.
         if SHOW_PORTAL_BUTTONS:
