@@ -1,8 +1,17 @@
+# IMPORTANT: this file must be inside a folder named ".streamlit" (path: .streamlit/config.toml)
+
 [client]
 # Public visitors never see technical error details (code / file paths)
 showErrorDetails = "none"
 # Show only viewer options in the top-right menu (no developer options)
 toolbarMode = "viewer"
+
+[server]
+# Keep Streamlit's built-in protection against cross-site request forgery switched on
+enableXsrfProtection = true
+enableCORS = true
+# The app has no file upload, so keep the upload limit tiny (in MB)
+maxUploadSize = 1
 
 [browser]
 # Do not send usage statistics from visitors' browsers

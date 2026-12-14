@@ -1,0 +1,6 @@
+# Never upload passwords or API keys to GitHub — keep them only in Streamlit Cloud > Settings > Secrets
+.streamlit/secrets.toml
+secrets.toml
+*.env
+.env
+__pycache__/
