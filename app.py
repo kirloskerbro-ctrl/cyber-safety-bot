@@ -3,6 +3,10 @@ import re
 import base64
 import smtplib
 import logging
+import time
+import threading
+import collections
+from urllib.parse import urlparse
 from email.message import EmailMessage
 import streamlit as st
 from google import genai
@@ -19,6 +23,29 @@ MAX_CALLBACKS_PER_SESSION = 3
 
 # Max AI questions one visitor can ask in one session (protects the Gemini quota from misuse)
 MAX_AI_QUESTIONS_PER_SESSION = 25
+
+# --- SECURITY: limits shared by ALL visitors (cannot be bypassed by refreshing the page) ---
+# (limit, time window in seconds). Can be tuned later without touching logic.
+AI_LIMIT_PER_VISITOR = (20, 10 * 60)      # one visitor/IP: 20 AI answers per 10 minutes
+AI_LIMIT_PER_VISITOR_DAY = (60, 24 * 3600)  # one visitor/IP: 60 AI answers per day
+AI_LIMIT_GLOBAL_MIN = (30, 60)            # whole app: 30 AI answers per minute
+AI_LIMIT_GLOBAL_DAY = (1500, 24 * 3600)   # whole app: 1500 AI answers per day
+CALLBACK_LIMIT_PER_VISITOR = (3, 24 * 3600)  # one visitor/IP: 3 call-back emails per day
+CALLBACK_LIMIT_GLOBAL_HOUR = (20, 3600)      # whole app: 20 call-back emails per hour
+CALLBACK_LIMIT_GLOBAL_DAY = (100, 24 * 3600) # whole app: 100 call-back emails per day
+
+# --- SECURITY: the only phone numbers the AI is allowed to show (official helplines / cell numbers) ---
+ALLOWED_PHONE_NUMBERS = {
+    "1930", "112", "1915", "14448", "1947", "1963", "1098", "181",
+    "1800110420", "8800001915", "7839876645", "7839856954",
+}
+# Official websites the AI may show as links (any *.gov.in / *.nic.in is also allowed)
+ALLOWED_LINK_DOMAINS = {
+    "cybercrime.gov.in", "sancharsaathi.gov.in", "npci.org.in", "upihelp.npci.org.in", "rbi.org.in",
+    "uidai.gov.in", "stopncii.org", "takeitdown.ncmec.org", "support.google.com", "help.whatsapp.com",
+    "whatsapp.com", "help.x.com", "help.instagram.com", "instagram.com", "facebook.com", "linkedin.com",
+    "help.snapchat.com", "telegram.org", "support.reddithelp.com", "help.pinterest.com", "support.discord.com",
+}
 
 # "Varanasi Commissionerate Cyber Contacts" box in Quick Services (False = hidden, True = shown)
 SHOW_VARANASI_CONTACTS = False
@@ -542,6 +569,101 @@ def apply_custom_styling():
 apply_custom_styling()
 
 # --- Helper: Send Citizen Callback Request to Officer's Email ---
+# ==================== SECURITY HELPERS ====================
+@st.cache_resource
+def _rate_store():
+    """One shared store for every visitor (lives as long as the server), so refreshing the page
+    or opening many tabs cannot reset the limits."""
+    return {"lock": threading.Lock(), "events": collections.defaultdict(collections.deque)}
+
+def rate_allow(bucket, limit_window):
+    """Sliding-window limiter. Returns True if the action is allowed (and records it)."""
+    limit, window = limit_window
+    store = _rate_store()
+    now = time.time()
+    with store["lock"]:
+        q = store["events"][bucket]
+        while q and q[0] <= now - window:
+            q.popleft()
+        if len(q) >= limit:
+            return False
+        q.append(now)
+        # keep memory small: drop empty per-visitor buckets now and then
+        if len(store["events"]) > 5000:
+            for k in [k for k, v in store["events"].items() if not v]:
+                del store["events"][k]
+        return True
+
+def visitor_id():
+    """Best-effort visitor identity (IP address). Never stored or shown; used only for limits."""
+    ip = None
+    try:
+        ip = getattr(st.context, "ip_address", None)
+        if not ip:
+            fwd = st.context.headers.get("X-Forwarded-For", "")
+            ip = fwd.split(",")[0].strip() or None
+    except Exception:
+        ip = None
+    return ip or "unknown"
+
+def allow_ai_request():
+    vid = visitor_id()
+    checks = [("ai_g_min", AI_LIMIT_GLOBAL_MIN), ("ai_g_day", AI_LIMIT_GLOBAL_DAY)]
+    if vid != "unknown":
+        checks = [(f"ai_v10_{vid}", AI_LIMIT_PER_VISITOR), (f"ai_vday_{vid}", AI_LIMIT_PER_VISITOR_DAY)] + checks
+    return all(rate_allow(bucket, lw) for bucket, lw in checks)
+
+def allow_callback():
+    vid = visitor_id()
+    checks = [("cb_g_hour", CALLBACK_LIMIT_GLOBAL_HOUR), ("cb_g_day", CALLBACK_LIMIT_GLOBAL_DAY)]
+    if vid != "unknown":
+        checks = [(f"cb_v_{vid}", CALLBACK_LIMIT_PER_VISITOR)] + checks
+    return all(rate_allow(bucket, lw) for bucket, lw in checks)
+
+_PHONE_RE = re.compile(r"(?<![\d₹])(?:\+?91[\s-]?|0)?(?:[6-9]\d{4}[\s-]?\d{5}|1800[\s-]?\d{3}[\s-]?\d{3,4})(?!\d)")
+_MD_LINK_RE = re.compile(r"\[([^\]]{0,200})\]\((\S+?)\)")
+_URL_RE = re.compile(r"(?i)\b(?:https?://|www\.)[^\s<>()\]]+")
+_BARE_DOMAIN_RE = re.compile(r"(?i)\b(?:[a-z0-9-]+\.)+(?:com|net|org|in|ly|co|io|me|app|xyz|top|site|online|info|link|click|live|shop|biz|cc|tk|ml|ga|cf)(?:/[^\s<>()\]]*)?")
+
+def _domain_ok(url):
+    host = urlparse(url if "://" in url else "https://" + url).netloc.lower().split(":")[0]
+    host = host[4:] if host.startswith("www.") else host
+    if host.endswith(".gov.in") or host.endswith(".nic.in") or host == "gov.in":
+        return True
+    return any(host == d or host.endswith("." + d) for d in ALLOWED_LINK_DOMAINS)
+
+def make_reply_safe(text):
+    """SECURITY: someone may try to trick the AI into showing a fake helpline number or a
+    phishing link (and then share a screenshot). Remove any phone number or link that is
+    not on the official allow-lists above."""
+    def phone_sub(m):
+        digits = re.sub(r"\D", "", m.group(0))
+        if digits.startswith("91") and len(digits) == 12:
+            digits = digits[2:]
+        if digits.startswith("0") and len(digits) == 11:
+            digits = digits[1:]
+        return m.group(0) if digits in ALLOWED_PHONE_NUMBERS else "[नंबर हटाया गया / number removed]"
+    def md_sub(m):
+        return m.group(0) if _domain_ok(m.group(2)) else f"{m.group(1)} [लिंक हटाया गया / link removed]"
+    def url_sub(m):
+        return m.group(0) if _domain_ok(m.group(0)) else "[लिंक हटाया गया / link removed]"
+    text = _MD_LINK_RE.sub(md_sub, text)
+    text = _URL_RE.sub(url_sub, text)
+    text = _BARE_DOMAIN_RE.sub(url_sub, text)
+    text = _PHONE_RE.sub(phone_sub, text)
+    return text
+
+def defang_for_email(text):
+    """Make links in citizen-typed text non-clickable before emailing them to an officer."""
+    text = re.sub(r"(?i)http(s?)://", r"hxxp\1://", text)
+    text = re.sub(r"(?i)\bwww\.", "www[.]", text)
+    return text
+
+def clean_text(text, max_len):
+    """Remove invisible control characters and limit length."""
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏‪-‮⁦-⁩]", "", text or "")
+    return text[:max_len]
+
 def send_callback_email(name, phone, problem_text):
     sender = st.secrets.get("SENDER_EMAIL", "")
     app_password = st.secrets.get("SENDER_APP_PASSWORD", "")
@@ -551,8 +673,9 @@ def send_callback_email(name, phone, problem_text):
         logging.error("Callback email not sent: SENDER_EMAIL / SENDER_APP_PASSWORD / RECEIVER_EMAIL missing in secrets")
         return False
 
-    # Remove line breaks from the name so it cannot break the email subject line
-    safe_name = re.sub(r"[\r\n]+", " ", name)[:80]
+    # Remove line breaks / control characters so the name cannot break the email headers
+    safe_name = re.sub(r"[\r\n]+", " ", clean_text(name, 80))
+    problem_text = defang_for_email(clean_text(problem_text, 2000))
 
     msg = EmailMessage()
     msg["Subject"] = f"🚨 Cyber Saathi Callback Request: {safe_name} ({phone})"
@@ -560,6 +683,8 @@ def send_callback_email(name, phone, problem_text):
     msg["To"] = receiver
     msg.set_content(
         f"New Citizen Query from Cyber Saathi 'आत्रेय' Bot\n"
+        f"⚠️ Text below was typed by a member of the public. Links have been disabled (hxxp). "
+        f"Do not open unknown links or share OTPs; verify the caller before acting.\n"
         f"--------------------------------------------------\n"
         f"Citizen Name   : {safe_name}\n"
         f"Mobile Number  : {phone}\n"
@@ -1301,6 +1426,7 @@ CONTENT = {
         "callback_limit": "⚠️ आप पहले ही कई अनुरोध भेज चुके हैं। हमारी टीम आपसे संपर्क करेगी। जल्दी सहायता के लिए साइबर क्राइम सेल को **7839856954** पर कॉल करें।",
         "bot_error": "⚠️ माफ़ कीजिए, अभी मैं जवाब नहीं दे पा रहा हूँ। कृपया थोड़ी देर बाद पुनः प्रयास करें।\n\n**पैसे कटे हैं तो इंतज़ार न करें — तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "thinking": "आत्रेय जवाब तैयार कर रहा है...",
+        "ai_busy": "⚠️ अभी बहुत अधिक अनुरोध आ रहे हैं, कृपया कुछ मिनट बाद पुनः प्रयास करें। **पैसे कटे हैं तो इंतज़ार न करें — तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "ai_limit": "⚠️ आपने इस सत्र में अधिकतम प्रश्न पूछ लिए हैं। कृपया पेज को रिफ्रेश करके दोबारा पूछें। **पैसे कटे हैं तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।**",
         "back_idle_btn": "⬅️ दूसरी समस्या चुनें (श्रेणियों पर वापस जाएं)",
         "grm_btn": "🏦 अन्य राज्य पुलिस द्वारा खाता फ्रीज़ (GRM सूचना)",
@@ -1452,6 +1578,7 @@ CONTENT = {
         "callback_limit": "⚠️ You have already sent several requests. Our team will contact you. For faster help, call Cyber Crime Cell at **7839856954**.",
         "bot_error": "⚠️ Sorry, I can't answer right now. Please try again in a little while.\n\n**If you have lost money, don't wait — call 1930 immediately or report at cybercrime.gov.in.**",
         "thinking": "Aatrey is preparing an answer...",
+        "ai_busy": "⚠️ Too many requests right now — please try again in a few minutes. **If you have lost money, don't wait — call 1930 immediately or report at cybercrime.gov.in.**",
         "ai_limit": "⚠️ You have reached the maximum number of questions for this session. Please refresh the page to ask again. **If you have lost money, call 1930 immediately or report at cybercrime.gov.in.**",
         "back_idle_btn": "⬅️ Choose another problem (back to categories)",
         "grm_btn": "🏦 Account Freeze by Other State Police (GRM Notice)",
@@ -1789,6 +1916,10 @@ def ask_bot(user_text, prefix_markdown="", show_text=None):
     if st.session_state.ai_questions > MAX_AI_QUESTIONS_PER_SESSION:
         st.session_state.messages.append({"role": "assistant", "content": ui["ai_limit"]})
         return
+    if not allow_ai_request():
+        # Shared limit reached (protects the Gemini key from being drained by bots)
+        st.session_state.messages.append({"role": "assistant", "content": ui["ai_busy"]})
+        return
     bot_reply = None
     with st.spinner(ui["thinking"]):
         for attempt in range(2):
@@ -1806,6 +1937,8 @@ def ask_bot(user_text, prefix_markdown="", show_text=None):
                 st.session_state.chat = None  # start a fresh chat on the retry
     if not bot_reply:
         bot_reply = ui["bot_error"]
+    else:
+        bot_reply = make_reply_safe(bot_reply)
     final_reply = f"{prefix_markdown}{bot_reply}" if prefix_markdown else bot_reply
     st.session_state.messages.append({"role": "assistant", "content": final_reply})
 
@@ -2007,7 +2140,7 @@ elif st.session_state.active_section == "portals":
         unsafe_allow_html=True,
     )
 
-    query = st.text_input("search", placeholder=ui["px_search"], key="portal_search", label_visibility="collapsed").strip().lower()
+    query = st.text_input("search", placeholder=ui["px_search"], key="portal_search", label_visibility="collapsed", max_chars=60).strip().lower()
 
     def render_card(g_idx, p_idx, portal):
         title, source, desc_en, desc_hi, url, logo, guide = portal
@@ -2071,16 +2204,16 @@ st.warning(ui["warning"])
 with st.container(key="callback_box"):
     with st.expander(ui["callback_title"], expanded=False):
         with st.form("callback_form", clear_on_submit=True):
-            c_name = st.text_input(ui["callback_name"])
+            c_name = st.text_input(ui["callback_name"], max_chars=60)
             c_phone = st.text_input(ui["callback_phone"], max_chars=10)
-            c_problem = st.text_area(ui["callback_problem"])
+            c_problem = st.text_area(ui["callback_problem"], max_chars=2000)
             submitted = st.form_submit_button(ui["callback_submit"], width="stretch")
 
             if submitted:
                 phone = c_phone.strip()
                 if not c_name.strip() or not re.fullmatch(r"[6-9]\d{9}", phone) or not c_problem.strip():
                     st.error(ui["callback_err_fields"])
-                elif st.session_state.callbacks_sent >= MAX_CALLBACKS_PER_SESSION:
+                elif st.session_state.callbacks_sent >= MAX_CALLBACKS_PER_SESSION or not allow_callback():
                     st.warning(ui["callback_limit"])
                 else:
                     ok = send_callback_email(c_name.strip(), phone, c_problem.strip()[:2000])
@@ -2091,7 +2224,7 @@ with st.container(key="callback_box"):
                         st.error(ui["callback_err_send"])
 
 # --- 11. Chat Input ---
-if prompt := st.chat_input(ui["chat_placeholder"]):
+if prompt := st.chat_input(ui["chat_placeholder"], max_chars=1500):
     clean_prompt = prompt.strip().lower()
     greetings = ["hi", "hello", "hey", "hii", "नमस्ते", "नमस्कार", "menu", "मेन्यू", "help", "मदद"]
     st.session_state.active_section = "complaint"
