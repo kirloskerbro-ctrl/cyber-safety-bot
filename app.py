@@ -300,6 +300,50 @@ def apply_custom_styling():
             line-height: 1.3 !important; text-align: center !important;
         }}
 
+        /* ===== AWARENESS SECTION — Poppins, coloured cards ===== */
+        .aw-hero {{
+            background: linear-gradient(120deg, #7C2D12 0%, #B91C1C 40%, #7C3AED 100%); color: #FFFFFF; border-radius: 18px;
+            padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 12px 26px rgba(185,28,28,0.28);
+        }}
+        .aw-hero *, .aw-head {{ font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; }}
+        .aw-title {{ font-size: 26px; font-weight: 800; line-height: 1.25; }}
+        .aw-org {{ font-size: 16px; font-weight: 600; opacity: 0.95; margin-top: 2px; }}
+        .aw-tag {{ font-size: 15px; font-style: italic; opacity: 0.92; margin-top: 8px; }}
+        .aw-stats {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }}
+        .aw-stat {{ background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); border-radius: 12px; padding: 5px 14px; font-size: 14px; }}
+        .aw-stat b {{ color: #FDE047; font-size: 18px; }}
+        .aw-head {{
+            display: flex; flex-direction: column; gap: 2px; font-size: 20px; font-weight: 800; padding: 12px 16px;
+            border-radius: 14px; margin: 18px 0 10px 0;
+        }}
+        .aw-head span {{ font-size: 13px; font-weight: 500; opacity: 0.85; }}
+        .aw-head-red {{ background: #FEF2F2; color: #991B1B; border-left: 6px solid #DC2626; }}
+        .aw-head-green {{ background: #F0FDF4; color: #166534; border-left: 6px solid #16A34A; }}
+        /* Cards (expanders) */
+        .st-key-aw_scams div[data-testid="stExpander"], .st-key-aw_guides div[data-testid="stExpander"] {{
+            background: #FFFFFF !important; border-radius: 14px !important; border: 1px solid #E5E7EB !important;
+            box-shadow: 0 3px 10px rgba(15,23,42,0.06) !important; margin-bottom: 8px; overflow: hidden; transition: all 0.18s ease;
+        }}
+        .st-key-aw_scams div[data-testid="stExpander"] {{ border-left: 5px solid #DC2626 !important; }}
+        .st-key-aw_guides div[data-testid="stExpander"] {{ border-left: 5px solid #16A34A !important; }}
+        .st-key-aw_scams div[data-testid="stExpander"]:hover, .st-key-aw_guides div[data-testid="stExpander"]:hover {{
+            transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.12) !important;
+        }}
+        .st-key-aw_scams summary, .st-key-aw_guides summary {{ padding: 14px 16px !important; }}
+        .st-key-aw_scams summary:hover {{ background: #FEF2F2 !important; }}
+        .st-key-aw_guides summary:hover {{ background: #F0FDF4 !important; }}
+        .st-key-aw_scams summary p, .st-key-aw_guides summary p {{
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; font-size: 16.5px !important; font-weight: 600 !important; color: #0F172A !important;
+        }}
+        .st-key-aw_scams details[open] summary {{ background: #FEF2F2 !important; }}
+        .st-key-aw_guides details[open] summary {{ background: #F0FDF4 !important; }}
+        .st-key-aw_scams [data-testid="stExpanderDetails"] p, .st-key-aw_scams [data-testid="stExpanderDetails"] li,
+        .st-key-aw_guides [data-testid="stExpanderDetails"] p, .st-key-aw_guides [data-testid="stExpanderDetails"] li {{
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; font-size: 15px !important; line-height: 1.7 !important; color: #334155 !important;
+        }}
+        .st-key-aw_scams [data-testid="stExpanderDetails"] strong {{ color: #B91C1C !important; }}
+        .st-key-aw_guides [data-testid="stExpanderDetails"] strong {{ color: #15803D !important; }}
+
         /* ===== QUICK SERVICES — two cards, Poppins font ===== */
         .qs-hero {{
             background: linear-gradient(120deg, #0F766E 0%, #0E7490 50%, #1D4ED8 100%); color: #FFFFFF;
@@ -1519,6 +1563,14 @@ CONTENT = {
 """,
         "awareness_intro": "### 📚 साइबर ज्ञान पुस्तिका — पुलिस कमिश्नरेट वाराणसी\n*सावधान रहें, सतर्क रहें; साइबर सुरक्षित रहें।*",
         "scams_header": "#### 🚨 प्रमुख साइबर धोखाधड़ी के तरीके (क्लिक करके पढ़ें)",
+        "aw_title": "📚 साइबर ज्ञान पुस्तिका",
+        "aw_org": "पुलिस कमिश्नरेट वाराणसी",
+        "aw_tag": "सावधान रहें, सतर्क रहें; साइबर सुरक्षित रहें।",
+        "aw_scams": "🚨 प्रमुख साइबर धोखाधड़ी के तरीके",
+        "aw_guides": "🛡️ साइबर सुरक्षा के महत्वपूर्ण उपाय",
+        "aw_click": "किसी भी कार्ड पर क्लिक करके पूरी जानकारी पढ़ें",
+        "aw_count_scams": "धोखाधड़ी के तरीके",
+        "aw_count_guides": "सुरक्षा उपाय",
         "guides_header": "#### 🛡️ साइबर सुरक्षा के महत्वपूर्ण उपाय (क्लिक करके पढ़ें)",
         "main_prompt": "👇 **यह किस प्रकार की शिकायत है? कृपया नीचे से एक विकल्प चुनें:**",
         "sub_prompt": "👇 **कृपया अपनी समस्या का सटीक प्रकार चुनें:**",
@@ -1681,6 +1733,14 @@ If your bank account has been frozen (**Freeze/LIEN**) by the **police or cyber 
 """,
         "awareness_intro": "### 📚 Cyber Awareness Booklet — Police Commissionerate Varanasi\n*Stay Alert, Stay Vigilant; Stay Cyber Safe.*",
         "scams_header": "#### 🚨 Common Types of Cyber Scams (Click to Read)",
+        "aw_title": "📚 Cyber Awareness Booklet",
+        "aw_org": "Police Commissionerate Varanasi",
+        "aw_tag": "Stay Alert, Stay Vigilant; Stay Cyber Safe.",
+        "aw_scams": "🚨 Common Types of Cyber Scams",
+        "aw_guides": "🛡️ Essential Cyber Safety Guides",
+        "aw_click": "Tap any card to read the full details",
+        "aw_count_scams": "Scam types",
+        "aw_count_guides": "Safety guides",
         "guides_header": "#### 🛡️ Essential Cyber Safety Guides (Click to Read)",
         "main_prompt": "👇 **What type of complaint is this? Please select an option below:**",
         "sub_prompt": "👇 **Please select the exact issue:**",
@@ -2180,17 +2240,29 @@ elif st.session_state.active_section == "services":
 
 # ==================== SECTION 3: AWARENESS SECTION ====================
 elif st.session_state.active_section == "awareness":
-    st.markdown(ui["awareness_intro"])
-    st.markdown(ui["scams_header"])
-    for scam_title, scam_body in AWARENESS_SCAMS[lang]:
-        with st.expander(scam_title):
-            st.markdown(scam_body)
+    n_scams, n_guides = len(AWARENESS_SCAMS[lang]), len(AWARENESS_GUIDES[lang])
+    st.markdown(
+        f'''<div class="aw-hero">
+            <div class="aw-title">{ui["aw_title"]}</div>
+            <div class="aw-org">{ui["aw_org"]}</div>
+            <div class="aw-tag">“{ui["aw_tag"]}”</div>
+            <div class="aw-stats"><span class="aw-stat"><b>{n_scams}</b> {ui["aw_count_scams"]}</span>
+            <span class="aw-stat"><b>{n_guides}</b> {ui["aw_count_guides"]}</span>
+            <span class="aw-stat">☎️ <b>1930</b></span></div>
+        </div>''',
+        unsafe_allow_html=True,
+    )
+    st.markdown(f'<div class="aw-head aw-head-red">{ui["aw_scams"]}<span>{ui["aw_click"]}</span></div>', unsafe_allow_html=True)
+    with st.container(key="aw_scams"):
+        for scam_title, scam_body in AWARENESS_SCAMS[lang]:
+            with st.expander(scam_title):
+                st.markdown(scam_body)
 
-    st.divider()
-    st.markdown(ui["guides_header"])
-    for guide_title, guide_body in AWARENESS_GUIDES[lang]:
-        with st.expander(guide_title):
-            st.markdown(guide_body)
+    st.markdown(f'<div class="aw-head aw-head-green">{ui["aw_guides"]}<span>{ui["aw_click"]}</span></div>', unsafe_allow_html=True)
+    with st.container(key="aw_guides"):
+        for guide_title, guide_body in AWARENESS_GUIDES[lang]:
+            with st.expander(guide_title):
+                st.markdown(guide_body)
 
 # ==================== SECTION 4: ALL IMPORTANT PORTALS ====================
 elif st.session_state.active_section == "portals":
